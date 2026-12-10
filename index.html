@@ -13,6 +13,7 @@
     --mustard:#e7a928;
     --teal:#1f6f68;
     --wood:#7a4a2a;
+    --grain-size:500px;        /* noise tile = 500px of 1px grains: 500px -> 1px grain, 250px -> 0.5px, 1000px -> 2px */
     --grain:.4;               /* controlled by the slider */
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -23,30 +24,26 @@
     line-height:1.5;overflow-x:hidden;
   }
   /* ---------- THE GRAIN ---------- */
-  /* 1. film grain, same recipe as the Nifty portal: a fixed layer holding a tiling
-        grey-noise PNG, opacity .4, blend mode "difference", background-position
-        shuffled by a fast 90ms looping animation. noise.png is generated, not hotlinked. */
-  body::before{
-    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;
-    opacity:var(--grain);mix-blend-mode:difference;
+  /* 1. film grain: copied from the Nifty portal (their .noise + .noise::before + @keyframes noise),
+        only the image differs: noise.png here is generated, theirs is a hosted webp. */
+  .noise{
+    position:fixed;left:0%;top:0%;right:0%;bottom:0%;z-index:100;display:block;
+    height:100vh;opacity:var(--grain);pointer-events:none;
+  }
+  .noise::before{
+    content:"";z-index:999;position:absolute;top:0;left:0;width:100%;height:100%;
     background:url(noise.png);
-    animation:noise 90ms infinite;
+    background-size:var(--grain-size) var(--grain-size);   /* default 500px = image natural size */
+    -webkit-animation:90ms infinite noise;animation:90ms infinite noise;
   }
-  @keyframes noise{
-    0%,100%{background-position:0 0}
-    10%{background-position:-5% -10%} 20%{background-position:-15% 5%}
-    30%{background-position:7% -25%}  40%{background-position:20% 25%}
-    50%{background-position:-25% 10%} 60%{background-position:15% 5%}
-    70%{background-position:0 15%}    80%{background-position:25% 35%}
-    90%{background-position:-10% 10%}
-  }
+  @-webkit-keyframes noise{0%,100%{background-position:0 0}10%{background-position:-5% -10%}20%{background-position:-15% 5%}30%{background-position:7% -25%}40%{background-position:20% 25%}50%{background-position:-25% 10%}60%{background-position:15% 5%}70%{background-position:0 15%}80%{background-position:25% 35%}90%{background-position:-10% 10%}}
+  @keyframes noise{0%,100%{background-position:0 0}10%{background-position:-5% -10%}20%{background-position:-15% 5%}30%{background-position:7% -25%}40%{background-position:20% 25%}50%{background-position:-25% 10%}60%{background-position:15% 5%}70%{background-position:0 15%}80%{background-position:25% 35%}90%{background-position:-10% 10%}}
   /* 2. vignette + warm cast, like an old print */
   body::after{
     content:"";position:fixed;inset:0;z-index:101;pointer-events:none;
     background:
       radial-gradient(ellipse at center,transparent 55%,rgba(60,25,5,.35) 100%),
       linear-gradient(rgba(231,169,40,.08),rgba(226,88,43,.06));
-    mix-blend-mode:multiply;
   }
   /* 3. misregistered "print" shadow on big type */
   .misprint{text-shadow:.04em .04em 0 var(--orange)}
@@ -68,7 +65,7 @@
     padding:5px 12px;transform:rotate(-2deg);margin-bottom:18px}
   .hero h1{font-size:clamp(5rem,22vw,17rem);line-height:.82;font-weight:900;
     letter-spacing:-.05em;text-transform:uppercase}
-  .hero p.sub{font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:700;margin-top:22px}
+  .hero p.sub{font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:700;margin-top:22px;opacity:.999}
   .hero p.sub em{font-family:Georgia,serif;font-weight:400;color:var(--orange)}
   .sun{position:absolute;z-index:-1;width:min(60vw,520px);aspect-ratio:1;border-radius:50%;
     left:50%;top:40px;transform:translateX(-50%);
@@ -106,10 +103,16 @@
   .showroom{background:var(--teal);color:var(--paper)}
   .showroom .kicker{color:var(--mustard)}
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
-  .card{background:var(--paper);color:var(--ink);padding:20px;border:4px solid var(--ink);
-        box-shadow:7px 7px 0 var(--ink);transition:transform .15s}
-  .card:nth-child(odd){transform:rotate(-1.2deg)} .card:nth-child(even){transform:rotate(1deg)}
-  .card:hover{transform:rotate(0) translateY(-6px)}
+  /* The card BOX is tilted (via ::before); the TEXT stays perfectly straight. Tilted text gets a
+     one-pixel staircase on every vertical stroke and coloured LCD fringes, which read as a glitch
+     under the grain. opacity:.999 makes the card its own layer so text is smoothed in plain grey. */
+  .card{position:relative;isolation:isolate;opacity:.999;color:var(--ink);padding:24px;
+        transition:transform .15s}
+  .card::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--paper);
+        border:4px solid var(--ink);box-shadow:7px 7px 0 var(--ink);
+        transform:rotate(var(--tilt,0deg));transition:transform .15s}
+  .card:nth-child(odd){--tilt:-1.2deg} .card:nth-child(even){--tilt:1deg}
+  .card:hover{transform:translateY(-6px)} .card:hover::before{transform:rotate(0)}
   .card .no{font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
   .card h3{font-size:1.6rem;font-weight:900;text-transform:uppercase;line-height:1;margin:6px 0 10px}
   .card p{font-size:.95rem}
@@ -130,11 +133,16 @@
 
   /* ---------- ABOUT ---------- */
   .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-  .polaroid{background:#fff8e6;padding:14px 14px 50px;box-shadow:6px 6px 0 rgba(0,0,0,.35);
-    transform:rotate(3deg);max-width:340px;justify-self:center}
-  .polaroid .img{aspect-ratio:1;background:
-      repeating-linear-gradient(45deg,var(--mustard) 0 12px,var(--orange) 12px 24px);
+  /* same idea: paper and photo tilt, lettering stays straight */
+  .polaroid{position:relative;isolation:isolate;opacity:.999;padding:14px 14px 50px;
+    max-width:340px;justify-self:center}
+  .polaroid::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff8e6;
+    box-shadow:6px 6px 0 rgba(0,0,0,.35);transform:rotate(3deg)}
+  .polaroid .img{position:relative;isolation:isolate;aspect-ratio:1;
       display:grid;place-items:center;font-weight:900;color:var(--ink);text-align:center;padding:10px}
+  .polaroid .img::before{content:"";position:absolute;inset:0;z-index:-1;
+      background:repeating-linear-gradient(45deg,var(--mustard) 0 12px,var(--orange) 12px 24px);
+      transform:translateX(2px) rotate(3deg)}
   .polaroid p{font-family:"Brush Script MT",cursive;font-size:1.5rem;text-align:center;margin-top:10px}
   .about p{font-size:1.15rem;margin-bottom:16px}
   .chips span{display:inline-block;border:3px solid var(--ink);padding:3px 12px;margin:0 6px 8px 0;
@@ -149,7 +157,9 @@
   /* grain control */
   .dial{position:fixed;right:14px;bottom:14px;z-index:200;background:var(--paper);color:var(--ink);
     border:3px solid var(--ink);padding:6px 12px;font-size:.7rem;font-weight:800;text-transform:uppercase;
-    letter-spacing:.1em;box-shadow:4px 4px 0 var(--ink);display:flex;gap:8px;align-items:center}
+    letter-spacing:.1em;box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column;gap:6px}
+  .dial label{display:flex;gap:8px;align-items:center}
+  .dial output{min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
   .dial input{accent-color:var(--orange);width:90px}
 
   @media(max-width:760px){
@@ -157,12 +167,13 @@
     nav .links a{margin-left:10px}
   }
   @media(prefers-reduced-motion:reduce){
-    body::before{animation:none}.marquee span{animation:none}
+    .noise::before,.marquee span{animation:none}
   }
 </style>
 </head>
 <body>
 
+<div class="noise" id="noise"></div>
 <nav>
   <div>Mihal Records</div>
   <div class="links"><a href="#listen">Listen</a><a href="#showroom">Furniture</a><a href="#play">Play</a><a href="#about">About</a></div>
@@ -246,12 +257,19 @@
   <p>© Mihal Records. Made with a bit of noise on purpose.</p>
 </footer>
 
-<label class="dial">Grain <input id="grain" type="range" min="0" max=".8" step=".01" value=".4"></label>
+<div class="dial">
+  <label>Grain <input id="grain" type="range" min="0" max=".8" step=".01" value=".4"><output id="grainv">0.40</output></label>
+  <label>Grain size <input id="gsize" type="range" min="0.25" max="3" step="0.05" value="1"><output id="gsizev">1.00px</output></label>
+</div>
 
 <script>
   // grain slider
   const g=document.getElementById('grain');
-  g.addEventListener('input',()=>document.documentElement.style.setProperty('--grain',g.value));
+  const gs=document.getElementById('gsize'), gv=document.getElementById('grainv'), gsv=document.getElementById('gsizev');
+  const root=document.documentElement.style;
+  g.addEventListener('input',()=>{root.setProperty('--grain',g.value);gv.textContent=(+g.value).toFixed(2)});
+  // the noise image is 500px with 1px grains, so grain size in px = tile size / 500
+  gs.addEventListener('input',()=>{root.setProperty('--grain-size',(gs.value*500)+'px');gsv.textContent=(+gs.value).toFixed(2)+'px'});
 
   // tiny Rhodes-ish FM synth
   let ctx;
