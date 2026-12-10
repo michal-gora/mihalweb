@@ -24,20 +24,27 @@
     line-height:1.5;overflow-x:hidden;
   }
   /* ---------- THE GRAIN ---------- */
-  /* 1. film grain: copied from the Nifty portal (their .noise + .noise::before + @keyframes noise),
-        only the image differs: noise.png here is generated, theirs is a hosted webp. */
+  /* 1. film grain. Same idea as the Nifty portal (a noise tile jumping around on a 90ms loop) but
+        cheaper: the tile is painted ONCE on an oversized layer and the browser's compositor just moves
+        that finished layer (transform), instead of repainting a background-position every frame. */
   .noise{
-    position:fixed;left:0%;top:0%;right:0%;bottom:0%;z-index:100;display:block;
-    height:100vh;opacity:var(--grain);pointer-events:none;
+    position:fixed;left:0;top:0;right:0;bottom:0;z-index:100;display:block;
+    height:100vh;opacity:var(--grain);pointer-events:none;overflow:hidden;
   }
   .noise::before{
-    content:"";z-index:999;position:absolute;top:0;left:0;width:100%;height:100%;
+    content:"";position:absolute;top:-300px;left:-300px;width:calc(100% + 600px);height:calc(100% + 600px);
     background:url(noise.png);
     background-size:var(--grain-size) var(--grain-size);   /* default 500px = image natural size */
-    -webkit-animation:90ms infinite noise;animation:90ms infinite noise;
+    will-change:transform;animation:90ms infinite noise;
   }
-  @-webkit-keyframes noise{0%,100%{background-position:0 0}10%{background-position:-5% -10%}20%{background-position:-15% 5%}30%{background-position:7% -25%}40%{background-position:20% 25%}50%{background-position:-25% 10%}60%{background-position:15% 5%}70%{background-position:0 15%}80%{background-position:25% 35%}90%{background-position:-10% 10%}}
-  @keyframes noise{0%,100%{background-position:0 0}10%{background-position:-5% -10%}20%{background-position:-15% 5%}30%{background-position:7% -25%}40%{background-position:20% 25%}50%{background-position:-25% 10%}60%{background-position:15% 5%}70%{background-position:0 15%}80%{background-position:25% 35%}90%{background-position:-10% 10%}}
+  @keyframes noise{
+    0%,100%{transform:translate3d(0,0,0)}
+    10%{transform:translate3d(-25px,-50px,0)}  20%{transform:translate3d(-75px,25px,0)}
+    30%{transform:translate3d(35px,-125px,0)}  40%{transform:translate3d(100px,125px,0)}
+    50%{transform:translate3d(-125px,50px,0)}  60%{transform:translate3d(75px,25px,0)}
+    70%{transform:translate3d(0,75px,0)}       80%{transform:translate3d(125px,175px,0)}
+    90%{transform:translate3d(-50px,50px,0)}
+  }
   /* 2. vignette + warm cast, like an old print */
   body::after{
     content:"";position:fixed;inset:0;z-index:101;pointer-events:none;
@@ -155,7 +162,12 @@
   footer p{margin-top:16px;opacity:.6;font-size:.8rem}
 
   /* page softness: slightly defocus the content (not the grain or the controls), like a soft print */
-  nav,header.hero,section,footer{filter:blur(var(--soft,.5px))}
+  #page{filter:url(#wobble) blur(var(--soft,.5px))}
+  html.nowob #page{filter:blur(var(--soft,.5px))}
+  html.nosoft #page{filter:url(#wobble)}
+  html.nowob.nosoft #page{filter:none}          /* both off = no filter at all, zero cost */
+  html.nograin .noise{display:none}             /* display:none also stops the grain animation */
+  .dial .fx{width:auto;margin:0;accent-color:var(--orange)}
 
   /* grain control */
   .dial{position:fixed;right:14px;bottom:14px;z-index:200;background:var(--paper);color:var(--ink);
@@ -177,6 +189,22 @@
 <body>
 
 <div class="noise" id="noise"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="wobble" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <!-- smooth noise that varies mostly with height -> long soft horizontal waves, like stretched tape -->
+    <feTurbulence id="wobturb" type="fractalNoise" baseFrequency="0.0006 0.25" numOctaves="4" seed="4"
+                  stitchTiles="stitch" x="0" y="0" width="4000" height="1200" result="n"/>
+    <feTile in="n" result="t"/>
+    <!-- scrolling: two copies of the tiled noise, shifted by p and p-1200, so it wraps forever -->
+    <feOffset id="woffA" in="t" dx="0" dy="0" result="a"/>
+    <feOffset id="woffB" in="t" dx="0" dy="-1200" result="b"/>
+    <feMerge result="mm"><feMergeNode in="a"/><feMergeNode in="b"/></feMerge>
+    <!-- keep only red: green is pinned to 0.5 = no vertical displacement -->
+    <feColorMatrix in="mm" type="matrix" values="1 0 0 0 0  0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 1" result="m"/>
+    <feDisplacementMap id="wobscale" in="SourceGraphic" in2="m" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div id="page">
 <nav>
   <div>Mihal Records</div>
   <div class="links"><a href="#listen">Listen</a><a href="#showroom">Furniture</a><a href="#play">Play</a><a href="#about">About</a></div>
@@ -259,11 +287,16 @@
   </div>
   <p>© Mihal Records. Made with a bit of noise on purpose.</p>
 </footer>
+</div>
 
 <div class="dial">
-  <label>Grain <input id="grain" type="range" min="0" max=".8" step=".01" value=".22"><output id="grainv">0.22</output></label>
+  <label><input type="checkbox" class="fx" data-fx="grain" checked title="grain on/off"> Grain <input id="grain" type="range" min="0" max=".8" step=".01" value=".22"><output id="grainv">0.22</output></label>
   <label>Grain size <input id="gsize" type="range" min="0.25" max="3" step="0.05" value="1"><output id="gsizev">1.00px</output></label>
-  <label>Softness <input id="soft" type="range" min="0" max="3" step="0.05" value=".5"><output id="softv">0.50px</output></label>
+  <label><input type="checkbox" class="fx" data-fx="soft" checked title="softness on/off"> Softness <input id="soft" type="range" min="0" max="3" step="0.05" value=".5"><output id="softv">0.50px</output></label>
+  <label><input type="checkbox" class="fx" data-fx="wob" checked title="wobble on/off"> Wobble <input id="wob" type="range" min="0" max="40" step="1" value="14"><output id="wobv">14px</output></label>
+  <label>Wave length <input id="wlen" type="range" min="0" max="10" step="0.1" value="4"><output id="wlenv">4.0px</output></label>
+  <label>Randomness <input id="wrnd" type="range" min="1" max="6" step="1" value="4"><output id="wrndv">4</output></label>
+  <label>Wave speed <input id="wspd" type="range" min="-400" max="400" step="1" value="0"><output id="wspdv">0</output></label>
 </div>
 
 <script>
@@ -273,7 +306,39 @@
   const root=document.documentElement.style;
   g.addEventListener('input',()=>{root.setProperty('--grain',g.value);gv.textContent=(+g.value).toFixed(2)});
   const sf=document.getElementById('soft'), sfv=document.getElementById('softv');
-  sf.addEventListener('input',()=>{root.setProperty('--soft',sf.value+'px');sfv.textContent=(+sf.value).toFixed(2)+'px'});
+  sf.addEventListener('input',()=>{applyFx();root.setProperty('--soft',sf.value+'px');sfv.textContent=(+sf.value).toFixed(2)+'px'});
+  // on/off checkboxes: an effect that is off is removed from the page completely (no filter, no animation)
+  const fxOn=n=>document.querySelector('.fx[data-fx="'+n+'"]').checked;
+  function applyFx(){const c=document.documentElement.classList;
+    c.toggle('nograin',!fxOn('grain'));
+    c.toggle('nosoft',!fxOn('soft')||+sf.value===0);
+    c.toggle('nowob',!fxOn('wob')||+wb.value===0)}
+  document.querySelectorAll('.fx').forEach(i=>i.addEventListener('change',applyFx));
+  const wb=document.getElementById('wob'), wbv=document.getElementById('wobv'), ws=document.getElementById('wobscale');
+  wb.addEventListener('input',()=>{ws.setAttribute('scale',wb.value);wbv.textContent=wb.value+'px';
+    applyFx()});
+  // wave length: vertical distance between waves, in px (frequency = 1/length); the 14s breathing is kept
+  const wl=document.getElementById('wlen'), wlv=document.getElementById('wlenv');
+  const wt=document.getElementById('wobturb');
+  function setWave(){const f=1/Math.max(+wl.value,2);   // below 2px the waves would be finer than a pixel pair, so 0-2px all give the finest ripple
+    wt.setAttribute('baseFrequency','0.0006 '+f);
+    wlv.textContent=(+wl.value).toFixed(1)+'px'}
+  // wave speed: -400..400, centre = standing still; sign = direction (positive = waves travel down)
+  const sp=document.getElementById('wspd'), spv=document.getElementById('wspdv');
+  const oA=document.getElementById('woffA'), oB=document.getElementById('woffB');
+  let phase=0,last=0,run=false;
+  function frame(t){
+    const v=+sp.value; if(!v){run=false;return}
+    phase=((phase+v*2*(t-last)/1000)%1200+1200)%1200; last=t;
+    oA.setAttribute('dy',phase); oB.setAttribute('dy',phase-1200);
+    requestAnimationFrame(frame)}
+  sp.addEventListener('input',()=>{spv.textContent=(sp.value>0?'+':'')+sp.value;
+    if(+sp.value&&!run){run=true;last=performance.now();requestAnimationFrame(frame)}});
+  // randomness = octaves of noise: 1 = one smooth, regular-looking wave; more = extra finer waves of
+  // different size layered on top, so the bend becomes irregular but is still one continuous surface
+  const rn=document.getElementById('wrnd'), rnv=document.getElementById('wrndv');
+  rn.addEventListener('input',()=>{wt.setAttribute('numOctaves',rn.value);rnv.textContent=rn.value});
+  wl.addEventListener('input',setWave);
   // the noise image is 500px with 1px grains, so grain size in px = tile size / 500
   gs.addEventListener('input',()=>{root.setProperty('--grain-size',(gs.value*500)+'px');gsv.textContent=(+gs.value).toFixed(2)+'px'});
 
