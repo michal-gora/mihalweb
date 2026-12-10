@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mihal — Electric Furniture Enthusiast</title>
+<meta name="description" content="Mihal: keys, electric pianos and other electric furniture. mihalrecords.com">
+<style>
+  :root{
+    --paper:#efe3c8;
+    --ink:#2a1b12;
+    --orange:#e2582b;
+    --mustard:#e7a928;
+    --teal:#1f6f68;
+    --wood:#7a4a2a;
+    --grain:.4;               /* controlled by the slider */
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);color:var(--ink);
+    font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;
+    line-height:1.5;overflow-x:hidden;
+  }
+  /* ---------- THE GRAIN ---------- */
+  /* 1. film grain, same recipe as the Nifty portal: a fixed layer holding a tiling
+        grey-noise PNG, opacity .4, blend mode "difference", background-position
+        shuffled by a fast 90ms looping animation. noise.png is generated, not hotlinked. */
+  body::before{
+    content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;
+    opacity:var(--grain);mix-blend-mode:difference;
+    background:url(noise.png);
+    animation:noise 90ms infinite;
+  }
+  @keyframes noise{
+    0%,100%{background-position:0 0}
+    10%{background-position:-5% -10%} 20%{background-position:-15% 5%}
+    30%{background-position:7% -25%}  40%{background-position:20% 25%}
+    50%{background-position:-25% 10%} 60%{background-position:15% 5%}
+    70%{background-position:0 15%}    80%{background-position:25% 35%}
+    90%{background-position:-10% 10%}
+  }
+  /* 2. vignette + warm cast, like an old print */
+  body::after{
+    content:"";position:fixed;inset:0;z-index:101;pointer-events:none;
+    background:
+      radial-gradient(ellipse at center,transparent 55%,rgba(60,25,5,.35) 100%),
+      linear-gradient(rgba(231,169,40,.08),rgba(226,88,43,.06));
+    mix-blend-mode:multiply;
+  }
+  /* 3. misregistered "print" shadow on big type */
+  .misprint{text-shadow:.04em .04em 0 var(--orange)}
+
+  a{color:inherit}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+
+  /* ---------- NAV ---------- */
+  nav{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;
+      font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;
+      max-width:1100px;margin:0 auto}
+  nav .links a{margin-left:20px;text-decoration:none}
+  nav .links a:hover{background:var(--ink);color:var(--paper);padding:2px 6px}
+
+  /* ---------- HERO ---------- */
+  .hero{text-align:center;padding:40px 24px 70px;position:relative}
+  .hero .tag{display:inline-block;background:var(--ink);color:var(--paper);
+    font-weight:800;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;
+    padding:5px 12px;transform:rotate(-2deg);margin-bottom:18px}
+  .hero h1{font-size:clamp(5rem,22vw,17rem);line-height:.82;font-weight:900;
+    letter-spacing:-.05em;text-transform:uppercase}
+  .hero p.sub{font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:700;margin-top:22px}
+  .hero p.sub em{font-family:Georgia,serif;font-weight:400;color:var(--orange)}
+  .sun{position:absolute;z-index:-1;width:min(60vw,520px);aspect-ratio:1;border-radius:50%;
+    left:50%;top:40px;transform:translateX(-50%);
+    background:repeating-linear-gradient(var(--mustard) 0 14px,transparent 14px 22px);
+    -webkit-mask:linear-gradient(#000,transparent 95%);mask:linear-gradient(#000,transparent 95%);
+    opacity:.8}
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{background:var(--ink);color:var(--mustard);overflow:hidden;white-space:nowrap;
+    font-weight:900;text-transform:uppercase;font-size:1.3rem;padding:10px 0;
+    transform:rotate(-1deg);margin:0 -10px}
+  .marquee span{display:inline-block;animation:slide 28s linear infinite}
+  @keyframes slide{to{transform:translateX(-50%)}}
+
+  section{padding:80px 0}
+  h2{font-size:clamp(2.2rem,6vw,4.5rem);font-weight:900;text-transform:uppercase;
+     letter-spacing:-.03em;line-height:.9;margin-bottom:12px}
+  .kicker{font-family:Georgia,serif;font-style:italic;font-size:1.2rem;margin-bottom:36px;color:var(--wood)}
+
+  /* ---------- LISTEN ---------- */
+  .listen{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:start}
+  .tv{background:var(--wood);padding:18px 18px 40px;border-radius:18px;
+      box-shadow:8px 8px 0 var(--ink);position:relative}
+  .tv::after{content:"● ● ▬▬▬";position:absolute;bottom:10px;right:20px;color:var(--mustard);letter-spacing:6px;font-size:.7rem}
+  .screen{aspect-ratio:16/9;background:#111;border-radius:10px;display:grid;place-items:center;
+    color:var(--mustard);text-align:center;padding:16px;font-weight:800;
+    background-image:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.35) 2px 3px)}
+  .screen small{display:block;font-weight:400;opacity:.7;margin-top:6px}
+  .tracks{list-style:none;counter-item:t}
+  .tracks li{display:flex;gap:14px;align-items:baseline;border-bottom:3px solid var(--ink);padding:12px 0;font-weight:800}
+  .tracks li span{font-family:Georgia,serif;font-weight:400;font-style:italic;color:var(--orange)}
+  .tracks li b{margin-left:auto;font-weight:400;font-size:.85rem}
+
+  /* ---------- SHOWROOM ---------- */
+  .showroom{background:var(--teal);color:var(--paper)}
+  .showroom .kicker{color:var(--mustard)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+  .card{background:var(--paper);color:var(--ink);padding:20px;border:4px solid var(--ink);
+        box-shadow:7px 7px 0 var(--ink);transition:transform .15s}
+  .card:nth-child(odd){transform:rotate(-1.2deg)} .card:nth-child(even){transform:rotate(1deg)}
+  .card:hover{transform:rotate(0) translateY(-6px)}
+  .card .no{font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
+  .card h3{font-size:1.6rem;font-weight:900;text-transform:uppercase;line-height:1;margin:6px 0 10px}
+  .card p{font-size:.95rem}
+  .card .price{margin-top:12px;font-family:Georgia,serif;font-style:italic;border-top:2px dashed var(--ink);padding-top:8px}
+
+  /* ---------- PLAY ---------- */
+  .play{text-align:center}
+  .keys{display:inline-flex;position:relative;padding:16px 16px 22px;background:var(--wood);
+        border-radius:10px;box-shadow:8px 8px 0 var(--ink);user-select:none;max-width:100%;overflow-x:auto}
+  .key{width:54px;height:190px;background:#f6ecd4;border:2px solid var(--ink);border-radius:0 0 8px 8px;
+       display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;
+       font-weight:800;font-size:.8rem;cursor:pointer;position:relative;flex:0 0 auto}
+  .key.on{background:var(--mustard);transform:translateY(3px)}
+  .key.black{position:absolute;width:34px;height:115px;background:var(--ink);color:var(--paper);
+       z-index:2;margin-left:-17px;top:16px}
+  .key.black.on{background:var(--orange)}
+  .hint{margin-top:18px;font-family:Georgia,serif;font-style:italic}
+
+  /* ---------- ABOUT ---------- */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .polaroid{background:#fff8e6;padding:14px 14px 50px;box-shadow:6px 6px 0 rgba(0,0,0,.35);
+    transform:rotate(3deg);max-width:340px;justify-self:center}
+  .polaroid .img{aspect-ratio:1;background:
+      repeating-linear-gradient(45deg,var(--mustard) 0 12px,var(--orange) 12px 24px);
+      display:grid;place-items:center;font-weight:900;color:var(--ink);text-align:center;padding:10px}
+  .polaroid p{font-family:"Brush Script MT",cursive;font-size:1.5rem;text-align:center;margin-top:10px}
+  .about p{font-size:1.15rem;margin-bottom:16px}
+  .chips span{display:inline-block;border:3px solid var(--ink);padding:3px 12px;margin:0 6px 8px 0;
+      font-weight:800;text-transform:uppercase;font-size:.8rem;border-radius:30px}
+
+  /* ---------- FOOTER ---------- */
+  footer{background:var(--ink);color:var(--paper);text-align:center;padding:60px 24px 90px}
+  footer .big{font-size:clamp(2rem,7vw,5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;color:var(--mustard)}
+  footer a{color:var(--paper);margin:0 10px;font-weight:800;text-transform:uppercase;font-size:.85rem;letter-spacing:.1em}
+  footer p{margin-top:16px;opacity:.6;font-size:.8rem}
+
+  /* grain control */
+  .dial{position:fixed;right:14px;bottom:14px;z-index:200;background:var(--paper);color:var(--ink);
+    border:3px solid var(--ink);padding:6px 12px;font-size:.7rem;font-weight:800;text-transform:uppercase;
+    letter-spacing:.1em;box-shadow:4px 4px 0 var(--ink);display:flex;gap:8px;align-items:center}
+  .dial input{accent-color:var(--orange);width:90px}
+
+  @media(max-width:760px){
+    .listen,.about{grid-template-columns:1fr}
+    nav .links a{margin-left:10px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    body::before{animation:none}.marquee span{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div>Mihal Records</div>
+  <div class="links"><a href="#listen">Listen</a><a href="#showroom">Furniture</a><a href="#play">Play</a><a href="#about">About</a></div>
+</nav>
+
+<header class="hero">
+  <div class="sun"></div>
+  <div class="tag">Keys · Drums · Trumpet (sort of)</div>
+  <h1 class="misprint">Mihal</h1>
+  <p class="sub">Pianist. Electric-furniture enthusiast. <em>Please sit on the Rhodes.</em></p>
+</header>
+
+<div class="marquee"><span>
+  ★ Now playing: your favourite electric piano ★ Rhodes ★ Wurlitzer ★ Clavinet ★ Fender bass? maybe ★ Now playing: your favourite electric piano ★ Rhodes ★ Wurlitzer ★ Clavinet ★ Fender bass? maybe
+  ★ Now playing: your favourite electric piano ★ Rhodes ★ Wurlitzer ★ Clavinet ★ Fender bass? maybe ★ Now playing: your favourite electric piano ★ Rhodes ★ Wurlitzer ★ Clavinet ★ Fender bass? maybe
+</span></div>
+
+<section id="listen">
+  <div class="wrap">
+    <h2>Watch &amp; <span style="color:var(--orange)">Listen</span></h2>
+    <p class="kicker">Straight from the living room, no fancy studio.</p>
+    <div class="listen">
+      <div class="tv">
+        <!-- Replace this .screen with your YouTube iframe:
+             <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px"></iframe> -->
+        <div class="screen"><div>▶ LATEST VIDEO<small>(drop your YouTube embed here)</small></div></div>
+      </div>
+      <ol class="tracks">
+        <li><span>01</span> Song Title One <b>3:12</b></li>
+        <li><span>02</span> Another Groove <b>2:48</b></li>
+        <li><span>03</span> Tines &amp; Feelings <b>4:05</b></li>
+        <li><span>04</span> Trumpet Was An Accident <b>1:59</b></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="showroom" class="showroom">
+  <div class="wrap">
+    <h2>The Furniture Showroom</h2>
+    <p class="kicker">A tasteful catalogue of things Mihal would happily sit at all day.</p>
+    <div class="cards">
+      <div class="card"><div class="no">Model No. 01</div><h3>Fender Rhodes</h3><p>Hammers, tines, a pickup, and a warm bark when you lean in. The sofa of the family.</p><div class="price">Comfort: ★★★★★</div></div>
+      <div class="card"><div class="no">Model No. 02</div><h3>Wurlitzer</h3><p>Reeds. Grit. Slightly rude at high volume. The armchair with opinions.</p><div class="price">Comfort: ★★★★☆</div></div>
+      <div class="card"><div class="no">Model No. 03</div><h3>Clavinet</h3><p>Technically a keyboard, spiritually a cheese grater with funk. Dining chair.</p><div class="price">Comfort: ★★★☆☆</div></div>
+      <div class="card"><div class="no">Model No. 04</div><h3>Your Pick</h3><p>Pianet? Farfisa? CP-70? Edit these cards to match your actual collection.</p><div class="price">Comfort: ask Mihal</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="play" class="play">
+  <div class="wrap">
+    <h2>Try the <span style="color:var(--teal)">Rhodes</span></h2>
+    <p class="kicker">Tap the keys, or use A S D F G H J K (and W E T Y U for the black ones).</p>
+    <div class="keys" id="keys"></div>
+    <p class="hint">Sound is synthesised in your browser. No samples, no downloads.</p>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>Hi, I'm Mihal.</h2>
+      <p class="kicker">Keyboard first, everything else second.</p>
+      <p>I play piano and way too many electric pianos. I also bang on drums a bit and blow a trumpet when nobody's complaining.</p>
+      <p>Big fan of tight grooves, short songs, and the idea that a good tune doesn't need a big production. <em>(Yes, you can probably guess which band.)</em></p>
+      <div class="chips"><span>Piano</span><span>Rhodes</span><span>Wurli</span><span>Drums-ish</span><span>Trumpet-ish</span></div>
+    </div>
+    <div class="polaroid">
+      <div class="img">PUT A PHOTO<br>OF YOU + A RHODES<br>HERE</div>
+      <p>me &amp; the furniture</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="big">mihalrecords.com</div>
+  <div style="margin-top:20px">
+    <a href="#">YouTube</a><a href="#">Instagram</a><a href="#">Email</a>
+  </div>
+  <p>© Mihal Records. Made with a bit of noise on purpose.</p>
+</footer>
+
+<label class="dial">Grain <input id="grain" type="range" min="0" max=".8" step=".01" value=".4"></label>
+
+<script>
+  // grain slider
+  const g=document.getElementById('grain');
+  g.addEventListener('input',()=>document.documentElement.style.setProperty('--grain',g.value));
+
+  // tiny Rhodes-ish FM synth
+  let ctx;
+  function note(freq){
+    ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
+    const t=ctx.currentTime, out=ctx.createGain();
+    const car=ctx.createOscillator(), mod=ctx.createOscillator(), idx=ctx.createGain();
+    car.frequency.value=freq; mod.frequency.value=freq*14;           // tine "bell"
+    idx.gain.setValueAtTime(freq*3,t); idx.gain.exponentialRampToValueAtTime(freq*.02,t+.35);
+    mod.connect(idx).connect(car.frequency);
+    const body=ctx.createOscillator(), bg=ctx.createGain();           // warm body
+    body.frequency.value=freq; bg.gain.value=.5; body.connect(bg).connect(out);
+    car.connect(out);
+    out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(.35,t+.008);
+    out.gain.exponentialRampToValueAtTime(.001,t+2.2);
+    const trem=ctx.createGain(); trem.gain.value=1;
+    out.connect(ctx.destination);
+    [car,mod,body].forEach(o=>{o.start(t);o.stop(t+2.3)});
+  }
+
+  // keyboard layout: one octave + a bit, starting at C4
+  const layout=[
+    ['C',0,'a'],['C#',1,'w',1],['D',2,'s'],['D#',3,'e',1],['E',4,'d'],['F',5,'f'],
+    ['F#',6,'t',1],['G',7,'g'],['G#',8,'y',1],['A',9,'h'],['A#',10,'u',1],['B',11,'j'],['C',12,'k']
+  ];
+  const keysEl=document.getElementById('keys'), map={};
+  let whiteIdx=0;
+  layout.forEach(([name,semi,kb,black])=>{
+    const el=document.createElement('div');
+    el.className='key'+(black?' black':'');
+    el.textContent=kb.toUpperCase();
+    if(black) el.style.left=(16+whiteIdx*54-0)+'px'; else whiteIdx++;
+    const f=261.63*Math.pow(2,semi/12);
+    const press=()=>{note(f);el.classList.add('on');setTimeout(()=>el.classList.remove('on'),160)};
+    el.addEventListener('pointerdown',press);
+    map[kb]=press; keysEl.appendChild(el);
+  });
+  addEventListener('keydown',e=>{if(!e.repeat&&!e.metaKey&&!e.ctrlKey&&map[e.key]) map[e.key]()});
+</script>
+</body>
+</html>
