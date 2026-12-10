@@ -14,7 +14,7 @@
     --teal:#1f6f68;
     --wood:#7a4a2a;
     --grain-size:500px;        /* noise tile = 500px of 1px grains: 500px -> 1px grain, 250px -> 0.5px, 1000px -> 2px */
-    --grain:.4;               /* controlled by the slider */
+    --grain:.22;               /* controlled by the slider */
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
@@ -154,6 +154,9 @@
   footer a{color:var(--paper);margin:0 10px;font-weight:800;text-transform:uppercase;font-size:.85rem;letter-spacing:.1em}
   footer p{margin-top:16px;opacity:.6;font-size:.8rem}
 
+  /* page softness: slightly defocus the content (not the grain or the controls), like a soft print */
+  nav,header.hero,section,footer{filter:blur(var(--soft,.5px))}
+
   /* grain control */
   .dial{position:fixed;right:14px;bottom:14px;z-index:200;background:var(--paper);color:var(--ink);
     border:3px solid var(--ink);padding:6px 12px;font-size:.7rem;font-weight:800;text-transform:uppercase;
@@ -258,8 +261,9 @@
 </footer>
 
 <div class="dial">
-  <label>Grain <input id="grain" type="range" min="0" max=".8" step=".01" value=".4"><output id="grainv">0.40</output></label>
+  <label>Grain <input id="grain" type="range" min="0" max=".8" step=".01" value=".22"><output id="grainv">0.22</output></label>
   <label>Grain size <input id="gsize" type="range" min="0.25" max="3" step="0.05" value="1"><output id="gsizev">1.00px</output></label>
+  <label>Softness <input id="soft" type="range" min="0" max="3" step="0.05" value=".5"><output id="softv">0.50px</output></label>
 </div>
 
 <script>
@@ -268,6 +272,8 @@
   const gs=document.getElementById('gsize'), gv=document.getElementById('grainv'), gsv=document.getElementById('gsizev');
   const root=document.documentElement.style;
   g.addEventListener('input',()=>{root.setProperty('--grain',g.value);gv.textContent=(+g.value).toFixed(2)});
+  const sf=document.getElementById('soft'), sfv=document.getElementById('softv');
+  sf.addEventListener('input',()=>{root.setProperty('--soft',sf.value+'px');sfv.textContent=(+sf.value).toFixed(2)+'px'});
   // the noise image is 500px with 1px grains, so grain size in px = tile size / 500
   gs.addEventListener('input',()=>{root.setProperty('--grain-size',(gs.value*500)+'px');gsv.textContent=(+gs.value).toFixed(2)+'px'});
 
