@@ -141,16 +141,42 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   .listen{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:start}
   .tv{background:var(--tire);padding:18px 18px 40px;border-radius:18px;
       box-shadow:8px 8px 0 var(--ink);position:relative}
-  .tv::after{content:"● ● ▬▬▬";position:absolute;bottom:10px;right:20px;color:var(--sky);letter-spacing:6px;font-size:.7rem}
-  .screen{aspect-ratio:16/9;background:#111;border-radius:10px;display:grid;place-items:center;
-    color:var(--sky);text-align:center;padding:16px;font-weight:800;
-    background-image:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.35) 2px 3px)}
+  .tv .knobs{position:absolute;bottom:9px;right:18px;display:flex;gap:10px;align-items:center}
+  .tv .led{width:8px;height:8px;border-radius:50%;background:var(--sky);box-shadow:0 0 6px var(--sky)}
+  .tv.off .led{background:#3b3b38;box-shadow:none}
+  .tv .power{width:20px;height:20px;border-radius:50%;border:0;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#a9a69d,#3d3b36);box-shadow:0 2px 0 #1b1a18,inset 0 0 0 2px rgba(0,0,0,.25)}
+  .tv .power:hover{filter:brightness(1.25)}
+  .tv .power:active{transform:translateY(1px)}
+  .tv .slots{width:46px;height:8px;background:repeating-linear-gradient(90deg,#1b1a18 0 4px,transparent 4px 8px);opacity:.55}
+  /* TV test card. The black bezel (the .screen border) never moves; only the picture layer (::before) animates:
+     switching off squashes it to a bright line and fades it, switching on is the same thing in reverse. */
+  .screen{aspect-ratio:16/9;border:clamp(8px,1.6vw,16px) solid #0b0b0b;border-radius:16px;box-sizing:border-box;box-shadow:inset 0 0 0 2px #1d1d1b;
+    background:#0b0b0b;background-clip:padding-box;display:grid;place-items:center;position:relative;overflow:hidden;
+    color:var(--paper);text-align:center;padding:16px;font-weight:800}
+  .screen::before{content:"";position:absolute;inset:0;
+    background-image:
+      repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.28) 2px 3px),
+      radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.55) 100%),
+      linear-gradient(90deg,var(--steel) 0 17%,var(--paper) 0 34%,var(--blue) 0 51%,#0b0b0b 0 68%,#050505 0 72%,#0b0b0b 0 76%,#262624 0 80%,#0b0b0b 0 84%,#3c3c39 0 88%,#0b0b0b 0 92%,#55534e 0 96%,#0b0b0b 0),
+      linear-gradient(90deg,var(--blue) 0 14.28%,#0d0d0d 0 28.56%,var(--sky) 0 42.84%,#0d0d0d 0 57.12%,var(--steel) 0 71.4%,#0d0d0d 0 85.68%,var(--paper) 0),
+      linear-gradient(90deg,var(--paper) 0 14.28%,var(--sky) 0 28.56%,var(--blue) 0 42.84%,var(--steel) 0 57.12%,var(--tire) 0 71.4%,#3a3a38 0 85.68%,#222 0),
+      linear-gradient(#0b0b0b,#0b0b0b);
+    background-size:100% 100%,100% 100%,100% 25%,100% 9%,100% 66%,100% 100%;background-position:0 0,0 0,0 100%,0 75%,0 0,0 0;background-repeat:no-repeat;
+    transform-origin:center;transition:transform .16s cubic-bezier(.2,.7,.3,1),filter .16s ease-out,opacity .05s linear}
+  .screen::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 28% 22%,rgba(255,255,255,.07),transparent 55%)}
+  .screen>div{position:relative;z-index:1;background:rgba(10,10,10,.86);padding:14px 26px;border-radius:6px;box-shadow:0 0 0 2px var(--paper) inset;letter-spacing:.08em;transition:opacity .1s}
+  .tv.off .screen::before{transform:scale(1,.006);filter:brightness(4) saturate(0);opacity:0;
+    transition:transform .16s cubic-bezier(.6,0,.8,.4),filter .16s ease-in,opacity .05s linear .13s}
+  .tv.off .screen>div{opacity:0;transition-duration:.08s}
   a.screen{text-decoration:none}
   .streams{margin-top:30px;font-family:Georgia,serif;font-style:italic;font-size:1.1rem}
-  .screen small{display:block;font-weight:400;opacity:.7;margin-top:6px}
+  .screen small{display:block;font-weight:400;opacity:.8;margin-top:6px;letter-spacing:0}
   .tracks{list-style:none;counter-item:t}
   .tracks li{display:flex;gap:14px;align-items:baseline;border-bottom:3px solid var(--ink);padding:12px 0;font-weight:800}
   .tracks li span{font-family:Georgia,serif;font-weight:400;font-style:italic;color:var(--blue)}
+  .tracks li{padding:0}
+  .tracks li a{display:flex;gap:14px;align-items:baseline;width:100%;padding:12px 0;color:inherit;text-decoration:none}
+  .tracks li a:hover{color:var(--blue)}
   .tracks li b{margin-left:auto;font-weight:400;font-size:.85rem}
 
   /* ---------- SHOWROOM ---------- */
@@ -183,9 +209,10 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   .key.black{position:absolute;width:34px;height:115px;background:var(--ink);color:var(--paper);
        z-index:2;margin-left:-17px;top:16px}
   .key.black.on{background:var(--blue)}
-  .voices{margin-bottom:22px}
-  .voice{font:800 .85rem/1 inherit;font-family:inherit;text-transform:uppercase;letter-spacing:.1em;padding:10px 18px;margin:0 6px;
+  .voices{margin:0 auto 22px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .voice{font-family:inherit;font-weight:800;font-size:.8rem;line-height:1;text-transform:uppercase;letter-spacing:.07em;padding:10px 15px;white-space:nowrap;
     background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:30px;cursor:pointer}
+  @media (max-width:1000px){.voices{max-width:400px}}   /* narrower windows wrap evenly (3 + 2) instead of 4 + 1 */
   .voice.on{background:var(--ink);color:var(--sky)}
   .hint{margin-top:18px;font-family:Georgia,serif;font-style:italic}
 
@@ -263,8 +290,8 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
 </header>
 
 <div class="marquee"><span>
-   ★ Low volume funk ★ Pianos, upright or not ★ Rhodes ★ Wurlitzer ★ Stage pianos ★ Pipe organs, sometimes ★ Low volume funk ★ Pianos, upright or not ★ Rhodes ★ Wurlitzer ★ Stage pianos ★ Pipe organs, sometimes ★ Low volume funk ★ Pianos, upright or not ★ Rhodes ★ Wurlitzer ★ Stage pianos ★ Pipe organs, sometimes
-   ★ Low volume funk ★ Pianos, upright or not ★ Rhodes ★ Wurlitzer ★ Stage pianos ★ Pipe organs, sometimes ★ Low volume funk ★ Pianos, upright or not ★ Rhodes ★ Wurlitzer ★ Stage pianos ★ Pipe organs, sometimes ★ Low volume funk ★ Pianos, upright or not ★ Rhodes ★ Wurlitzer ★ Stage pianos ★ Pipe organs, sometimes
+   ★ Low volume funk ★ Pianos, upright or not ★ Rhodes ★ Wurlitzer ★ Organs, pipe and Hammond ★ Low volume funk ★ Pianos, upright or not ★ Rhodes ★ Wurlitzer ★ Organs, pipe and Hammond ★ Low volume funk ★ Pianos, upright or not ★ Rhodes ★ Wurlitzer ★ Organs, pipe and Hammond
+   ★ Low volume funk ★ Pianos, upright or not ★ Rhodes ★ Wurlitzer ★ Organs, pipe and Hammond ★ Low volume funk ★ Pianos, upright or not ★ Rhodes ★ Wurlitzer ★ Organs, pipe and Hammond ★ Low volume funk ★ Pianos, upright or not ★ Rhodes ★ Wurlitzer ★ Organs, pipe and Hammond
 </span></div>
 
 <section id="listen">
@@ -272,16 +299,15 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
     <h2>Watch &amp; <span style="color:var(--blue)">Listen</span></h2>
     <p class="kicker">Low volume, high groove. Recorded wherever the furniture happens to be.</p>
     <div class="listen">
-      <div class="tv">
-        <!-- To embed a video instead, swap the link below for:
-             <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px"></iframe> -->
-        <a class="screen" href="https://www.youtube.com/@mihalmusic" target="_blank" rel="noopener"><div>▶ MIHAL ON YOUTUBE<small>covers, originals &amp; one very creepy pipe organ</small></div></a>
+      <div class="tv" id="tv">
+        <a class="screen" href="https://www.youtube.com/@mihalmusic" target="_blank" rel="noopener"><div>▶ WATCH ON YOUTUBE<small>covers, originals and keys</small></div></a>
+        <div class="knobs"><span class="led"></span><button class="power" id="tvpower" type="button" aria-pressed="true" aria-label="TV on/off" title="power"></button><span class="slots"></span></div>
       </div>
       <ol class="tracks">
-        <li><span>01</span> Idle Sky <b>2:20</b></li>
-        <li><span>02</span> Feastly <b>2:13</b></li>
-        <li><span>03</span> Nate State <b>3:46</b></li>
-        <li><span>04</span> Ursus <b>4:16</b></li>
+        <li><a href="https://www.youtube.com/watch?v=xWlPUkTvkaM&amp;list=OLAK5uy_lnohjXlSaQfN_FyG_GW7OubLhgiHdAilU" target="_blank" rel="noopener"><span>01</span> Idle Sky <b>2:20</b></a></li>
+        <li><a href="https://www.youtube.com/watch?v=QjYzJG0Ldjc&amp;list=OLAK5uy_l-pshb5jT0Uk4hgarzjRilmaPVvpQzp_s" target="_blank" rel="noopener"><span>02</span> Ursus <b>4:16</b></a></li>
+        <li><a href="https://www.youtube.com/watch?v=A3__0ym49FU&amp;list=OLAK5uy_l-pshb5jT0Uk4hgarzjRilmaPVvpQzp_s" target="_blank" rel="noopener"><span>03</span> Feastly <b>2:13</b></a></li>
+        <li><a href="https://www.youtube.com/watch?v=PrVCtcR1_bc&amp;list=OLAK5uy_l-pshb5jT0Uk4hgarzjRilmaPVvpQzp_s" target="_blank" rel="noopener"><span>04</span> Nate State <b>3:46</b></a></li>
       </ol>
     </div>
     <p class="streams">Also on <a href="https://mihalmusic.bandcamp.com" target="_blank" rel="noopener">Bandcamp</a> · <a href="https://open.spotify.com/artist/65cyFXGIFXnvLFLvRUCOE8" target="_blank" rel="noopener">Spotify</a> · <a href="https://soundcloud.com/mihalmusic" target="_blank" rel="noopener">SoundCloud</a> · <a href="https://music.apple.com/de/artist/mihal/1841942298" target="_blank" rel="noopener">Apple Music</a></p>
@@ -293,10 +319,10 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
     <h2>The Furniture Showroom</h2>
     <p class="kicker">A tasteful catalogue of things Mihal would happily sit at all day.</p>
     <div class="cards">
-      <div class="card"><div class="no">Model No. 01</div><h3>Rhodes</h3><p>Hammers, tines, a pickup, and a warm bark when you lean in. The sofa of the family.</p><div class="price">Comfort: ★★★★★</div></div>
-      <div class="card"><div class="no">Model No. 02</div><h3>Wurlitzer</h3><p>Reeds. Grit. Slightly rude at high volume, tremolo on, eyebrow raised. The armchair with opinions, and my other great love.</p><div class="price">Comfort: ★★★★★</div></div>
-      <div class="card"><div class="no">Model No. 03</div><h3>Piano</h3><p>Upright, grand, or the one in a stairwell with three dead keys. Hammers on strings, no cable required. Where it all started, and I'm not leaving.</p><div class="price">Comfort: ★★★★★</div></div>
-      <div class="card"><div class="no">Model No. 04</div><h3>Stage Keys</h3><p>The newest additions: a stage piano and a stage keyboard, still fresh out of the box. Videos coming once I stop just playing them.</p><div class="price">Comfort: ★★★★☆ (still breaking in)</div></div>
+      <div class="card"><div class="no">Model No. 01</div><h3>Piano</h3><p>Upright, grand, or the one in a stairwell with three dead keys. Hammers on strings, no cable required. Where it all started, and I'm not leaving.</p><div class="price">Comfort: ★★★★★</div></div>
+      <div class="card"><div class="no">Model No. 02</div><h3>Rhodes</h3><p>Hammers, tines, a pickup, and a warm bark when you lean in. The sofa of the family.</p><div class="price">Comfort: ★★★★★</div></div>
+      <div class="card"><div class="no">Model No. 03</div><h3>Wurlitzer</h3><p>Reeds. Grit. Slightly rude at high volume, tremolo on, eyebrow raised. The armchair with opinions, and my other great love.</p><div class="price">Comfort: ★★★★★</div></div>
+      <div class="card"><div class="no">Model No. 04</div><h3>Organ</h3><p>Two kinds. The big one has pipes, a lot of air and a church around it. The other one has drawbars, a spinning speaker and zero respect for low volume.</p><div class="price">Comfort: ★★★★☆ (bring a jumper)</div></div>
     </div>
   </div>
 </section>
@@ -305,9 +331,9 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   <div class="wrap">
     <h2>Try the <span style="color:var(--steel)" id="voicename">Rhodes</span></h2>
     <p class="kicker">Tap the keys, or use A S D F G H J K (and W E T Y U for the black ones).</p>
-    <div class="voices"><button class="voice on" data-voice="rhodes">Rhodes</button><button class="voice" data-voice="wurli">Wurlitzer</button><button class="voice" data-voice="piano">Piano</button></div>
+    <div class="voices"><button class="voice" data-voice="piano">Piano</button><button class="voice on" data-voice="rhodes">Rhodes</button><button class="voice" data-voice="wurli">Wurlitzer</button><button class="voice" data-voice="organ">Hammond organ</button><button class="voice" data-voice="pipe">Pipe organ</button></div>
     <div class="keys" id="keys"></div>
-    <p class="hint">The pianos are synthesised in your browser. No samples, no downloads. (Close enough, never quite the real thing.)</p>
+    <p class="hint">The sounds are synthesised in your browser. No samples, no downloads. (Close enough, never quite the real thing.)</p>
   </div>
 </section>
 
@@ -316,9 +342,9 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
     <div>
       <h2>Hi, I'm Mihal.</h2>
       <p class="kicker">Keyboard first, everything else second.</p>
-      <p>Piano first, upright or not, and then way too many electric pianos. The Rhodes and the Wurlitzer are the two great loves, with a couple of stage keyboards for gigs. I play drums a bit too.</p>
+      <p>Piano first, upright or not, and then way too many electric pianos. The Rhodes and the Wurlitzer are the two great loves, with a soft spot for organs, both the pipe kind and the Hammond kind. I play drums a bit too.</p>
       <p>Based in Germany, recording low volume funk, short and tight, and covering the band you can probably guess (<em>Vulfpeck, yes</em>). Nothing can stop the Groof.</p>
-      <div class="chips"><span>Piano</span><span>Rhodes</span><span>Wurlitzer</span><span>Stage keys</span><span>Drums-ish</span></div>
+      <div class="chips"><span>Piano</span><span>Rhodes</span><span>Wurlitzer</span><span>Organ</span><span>Drums-ish</span></div>
     </div>
     <div class="polaroid">
       <div class="img"><img src="me.jpg" alt="Mihal playing a keyboard"></div>
@@ -399,7 +425,7 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   document.querySelectorAll('.fx').forEach(c=>{c.checked=SETTINGS[FX[c.dataset.fx][0]].on; c.addEventListener('change',applyFx)});
   applyFx();
 
-  // tiny synth with three voices: Rhodes (FM bell + warm body), Wurlitzer (reedy, buzzy, tremolo) and a plain piano
+  // tiny synth with five voices: Rhodes (FM bell + warm body), Wurlitzer (reedy, buzzy, tremolo), a plain piano, a drawbar organ and a flute-pipe organ with reverb (both organs sustain while the key is held; note() then returns a release function)
   let ctx, voice='rhodes';
   function note(freq){
     ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
@@ -411,6 +437,35 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
         g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.3*hg[i],t+.004);
         g.gain.exponentialRampToValueAtTime(.0005,t+2.8/(1+i*.5)); o.connect(g).connect(out); o.start(t); o.stop(t+3)});
       out.gain.value=.5; out.connect(ctx.destination); return;
+    }
+    if(voice==='pipe'){
+      // flute pipes in a church: soft sine stack, slow breathy attack with a little chiff, long room reverb, slow release
+      if(!ctx.rev){ const n=Math.floor(ctx.sampleRate*2.6), ib=ctx.createBuffer(2,n,ctx.sampleRate);
+        for(let c=0;c<2;c++){const d=ib.getChannelData(c); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}
+        ctx.rev=ctx.createConvolver(); ctx.rev.buffer=ib; const rg=ctx.createGain(); rg.gain.value=.55; ctx.rev.connect(rg).connect(ctx.destination) }
+      const dry=ctx.createGain(); dry.gain.value=.7; const oscs=[];
+      [[1,.6],[2,.28],[3,.07],[4,.1]].forEach(([r,a])=>{const o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=freq*r*(1+(Math.random()-.5)*.001); g.gain.value=a; o.connect(g).connect(out); oscs.push(o)});
+      const vib=ctx.createOscillator(), vg=ctx.createGain(); vib.frequency.value=4.6; vg.gain.value=freq*.0018; oscs.push(vib); oscs.slice(0,-1).forEach(o=>vg.connect(o.frequency)); vib.connect(vg);
+      const nb=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.12),ctx.sampleRate), nd=nb.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=(Math.random()*2-1)*Math.pow(1-i/nd.length,2);
+      const chiff=ctx.createBufferSource(), bp=ctx.createBiquadFilter(), cg=ctx.createGain(); chiff.buffer=nb; bp.type='bandpass'; bp.frequency.value=Math.min(freq*4,6000); bp.Q.value=1.2; cg.gain.value=.16;
+      chiff.connect(bp).connect(cg); cg.connect(out); chiff.start(t);
+      out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(.3,t+.07);
+      out.connect(dry).connect(ctx.destination); out.connect(ctx.rev);
+      oscs.forEach(o=>o.start(t));
+      let done=false;
+      return ()=>{ if(done) return; done=true; const r=ctx.currentTime; out.gain.cancelScheduledValues(r); out.gain.setValueAtTime(out.gain.value,r); out.gain.linearRampToValueAtTime(0,r+.3); oscs.forEach(o=>o.stop(r+.35)) };
+    }
+    if(voice==='organ'){
+      // drawbar organ: sine partials at 16', 8', 5 1/3', 4', 2' (the classic loud 888 setting), shifted up an octave so the 16' sounds at the played pitch like the other voices, a touch of key click and a leslie-ish tremolo
+      const dr=[[1,.55],[2,.6],[3,.5],[4,.3],[8,.18]], trem=ctx.createGain(), lfo=ctx.createOscillator(), lg=ctx.createGain(), oscs=[];
+      trem.gain.value=.9; lfo.frequency.value=6.2; lg.gain.value=.1; lfo.connect(lg).connect(trem.gain); oscs.push(lfo);
+      dr.forEach(([r,a])=>{const o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=freq*r*(1+(Math.random()-.5)*.0008); g.gain.value=a; o.connect(g).connect(trem); oscs.push(o)});
+      const nb=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.02),ctx.sampleRate), nd=nb.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=(Math.random()*2-1)*(1-i/nd.length);
+      const click=ctx.createBufferSource(), hp=ctx.createBiquadFilter(), cg=ctx.createGain(); click.buffer=nb; hp.type='highpass'; hp.frequency.value=2500; cg.gain.value=.25; click.connect(hp).connect(cg).connect(ctx.destination); click.start(t);
+      trem.connect(out); out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(.22,t+.012); out.connect(ctx.destination);
+      oscs.forEach(o=>o.start(t));
+      let done=false;
+      return ()=>{ if(done) return; done=true; const r=ctx.currentTime; out.gain.cancelScheduledValues(r); out.gain.setValueAtTime(out.gain.value,r); out.gain.linearRampToValueAtTime(0,r+.09); oscs.forEach(o=>o.stop(r+.1)) };
     }
     if(voice==='wurli'){
       // reeds: triangle + a little square for bite, low-passed, quick bark then a short sustain, 5.5Hz tremolo
@@ -440,14 +495,14 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   }
   document.querySelectorAll('.voice').forEach(b=>b.addEventListener('click',()=>{
     voice=b.dataset.voice; document.querySelectorAll('.voice').forEach(x=>x.classList.toggle('on',x===b));
-    $('voicename').textContent={rhodes:'Rhodes',wurli:'Wurlitzer',piano:'Piano'}[voice]; note(261.63)}));
+    $('voicename').textContent={rhodes:'Rhodes',wurli:'Wurlitzer',piano:'Piano',organ:'Hammond organ',pipe:'Pipe organ'}[voice]; const r=note(261.63); if(r) setTimeout(r,500)}));
 
   // keyboard layout: one octave + a bit, starting at C4
   const layout=[
     ['C',0,'a'],['C#',1,'w',1],['D',2,'s'],['D#',3,'e',1],['E',4,'d'],['F',5,'f'],
     ['F#',6,'t',1],['G',7,'g'],['G#',8,'y',1],['A',9,'h'],['A#',10,'u',1],['B',11,'j'],['C',12,'k']
   ];
-  const keysEl=document.getElementById('keys'), map={};
+  const keysEl=document.getElementById('keys'), map={}, up={};
   let whiteIdx=0;
   layout.forEach(([name,semi,kb,black])=>{
     const el=document.createElement('div');
@@ -455,11 +510,61 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
     el.textContent=kb.toUpperCase();
     if(black) el.style.left=(16+whiteIdx*54-0)+'px'; else whiteIdx++;
     const f=261.63*Math.pow(2,semi/12);
-    const press=()=>{note(f);el.classList.add('on');setTimeout(()=>el.classList.remove('on'),160)};
+    let rel=null;
+    const press=()=>{ if(rel) return; const r=note(f); el.classList.add('on');
+      if(typeof r==='function'){ rel=r } else setTimeout(()=>el.classList.remove('on'),160) };   // organ keys sound until released
+    const lift=()=>{ if(rel){ rel(); rel=null; el.classList.remove('on') } };
     el.addEventListener('pointerdown',press);
-    map[kb]=press; keysEl.appendChild(el);
+    ['pointerup','pointerleave','pointercancel'].forEach(ev=>el.addEventListener(ev,lift));
+    map[kb]=press; up[kb]=lift; keysEl.appendChild(el);
   });
   addEventListener('keydown',e=>{if(!e.repeat&&!e.metaKey&&!e.ctrlKey&&map[e.key]) map[e.key]()});
+  addEventListener('keyup',e=>{if(up[e.key]) up[e.key]()});
+
+  // easter egg: the round knob on the TV switches the test card on and off
+  (function(){
+    const tv=document.getElementById('tv'), btn=document.getElementById('tvpower'); if(!btn) return;
+    let ac;
+    // all synthesised: a knob click, plus a short static burst and a whine that sweeps up (on) or collapses (off)
+    function unlock(){ try{ ac=ac||new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume() }catch(e){} }
+    // browsers only allow sound after the first click/tap/key on the page; until then the TV switches silently
+    ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,unlock,{passive:true}));
+    function sound(off){
+      try{
+        unlock(); if(ac.state!=='running') return;
+        const t=ac.currentTime, out=ac.createGain(); out.gain.value=.5; out.connect(ac.destination);
+        const env=(g,peak,at,dur)=>{g.gain.setValueAtTime(0,t+at);g.gain.linearRampToValueAtTime(peak,t+at+.004);g.gain.exponentialRampToValueAtTime(.0001,t+at+dur)};
+        // knob click: short low thump + tick
+        const k=ac.createOscillator(), kg=ac.createGain(); k.type='square'; k.frequency.setValueAtTime(off?170:230,t); k.frequency.exponentialRampToValueAtTime(60,t+.04);
+        env(kg,.25,0,.05); k.connect(kg).connect(out); k.start(t); k.stop(t+.06);
+        // static burst
+        const len=Math.floor(ac.sampleRate*.2), buf=ac.createBuffer(1,len,ac.sampleRate), d=buf.getChannelData(0);
+        for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+        const n=ac.createBufferSource(); n.buffer=buf; const nf=ac.createBiquadFilter(), ng=ac.createGain(); nf.type='bandpass'; nf.frequency.value=off?2500:4000; nf.Q.value=.7;
+        env(ng,off?.22:.14,.01,off?.1:.18); n.connect(nf).connect(ng).connect(out); n.start(t+.01);
+        // CRT whine: sweeps up when switching on, drops away when switching off
+        const w=ac.createOscillator(), wg=ac.createGain(); w.type='sine';
+        if(off){w.frequency.setValueAtTime(5200,t+.01);w.frequency.exponentialRampToValueAtTime(400,t+.16);env(wg,.16,.01,.17)}
+        else{w.frequency.setValueAtTime(300,t+.02);w.frequency.exponentialRampToValueAtTime(5400,t+.15);env(wg,.1,.02,.3)}
+        w.connect(wg).connect(out); w.start(t); w.stop(t+.4);
+      }catch(e){}
+    }
+    function set(off,quiet){
+      if(tv.classList.contains('off')===off) return;
+      tv.classList.toggle('off',off); btn.setAttribute('aria-pressed',String(!off));
+      if(!quiet) sound(off);
+    }
+    btn.addEventListener('click',()=>set(!tv.classList.contains('off')));
+    // the TV switches itself on while it is near the middle of the window and off when it drifts out towards the edges (with sound, once the page has had a click)
+    tv.classList.add('off'); btn.setAttribute('aria-pressed','false');
+    let queued=false;
+    function check(){
+      queued=false; const r=tv.getBoundingClientRect(), c=(r.top+r.bottom)/2/innerHeight, d=Math.abs(c-.5);
+      if(d<.2) set(false); else if(d>.26) set(true);        // switch on near the middle, off towards the edges (a bit of hysteresis so it doesn't flicker)
+    }
+    const queue=()=>{if(!queued){queued=true;requestAnimationFrame(check)}};
+    addEventListener('scroll',queue,{passive:true}); addEventListener('resize',queue); check();
+  })();
 </script>
 </body>
 </html>
