@@ -30,14 +30,15 @@ const SETTINGS = {
 const FIREFOX_STARTS_OFF = ['wobble','softness'];
 if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTINGS[k].on = false);
 </script>
+<link rel="icon" href="logo.jpg">
 <style>
   :root{
-    --paper:#efe3c8;
-    --ink:#2a1b12;
-    --orange:#e2582b;
-    --mustard:#e7a928;
-    --teal:#1f6f68;
-    --wood:#7a4a2a;
+    --paper:#ece5d2;
+    --ink:#161616;
+    --blue:#2b8db3;
+    --sky:#63b9d4;
+    --steel:#1d5b72;
+    --tire:#6f6b64;
     /* --grain, --grain-size, --soft, --vig, --ca, --cay, --cab are filled in from SETTINGS (top of this file) */
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -74,11 +75,11 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   body::after{
     content:"";position:fixed;inset:0;z-index:101;pointer-events:none;
     background:
-      radial-gradient(ellipse at center,transparent 42%,rgba(35,14,3,var(--vig)) 130%),
-      linear-gradient(rgba(231,169,40,.08),rgba(226,88,43,.06));
+      radial-gradient(ellipse at center,transparent 42%,rgba(6,12,16,var(--vig)) 130%),
+      linear-gradient(rgba(99,185,212,.07),rgba(120,110,90,.07));
     opacity:1;
   }
-  html.novig body::after{background:linear-gradient(rgba(231,169,40,.08),rgba(226,88,43,.06))}
+  html.novig body::after{background:linear-gradient(rgba(99,185,212,.07),rgba(120,110,90,.07))}
 
   /* 3. VHS colour split: a red ghost on one side and a cyan ghost on the other of every piece of text.
         Plain text-shadow, painted once with the text (not per frame), so it costs nothing extra. */
@@ -87,7 +88,7 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
        text-shadow:var(--ca-shadow)}
   html.noca body{--ca-shadow:0 0 0 transparent}
   /* 3. misregistered "print" shadow on big type */
-  .misprint{text-shadow:.04em .04em 0 var(--orange),var(--ca-shadow)}
+  .misprint{text-shadow:.04em .04em 0 var(--blue),var(--ca-shadow)}
 
   a{color:inherit}
   .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
@@ -96,6 +97,8 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   nav{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;
       font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;
       max-width:1100px;margin:0 auto}
+  nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  nav .brand img{width:42px;height:42px;border-radius:50%;border:3px solid var(--ink)}
   nav .links a{margin-left:20px;text-decoration:none}
   nav .links a:hover{background:var(--ink);color:var(--paper);padding:2px 6px}
 
@@ -104,18 +107,26 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   .hero .tag{display:inline-block;background:var(--ink);color:var(--paper);
     font-weight:800;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;
     padding:5px 12px;transform:rotate(-2deg);margin-bottom:18px}
-  .hero h1{font-size:clamp(5rem,22vw,17rem);line-height:.82;font-weight:900;
-    letter-spacing:-.05em;text-transform:uppercase}
+  /* the channel logo (mihalLogoPureWhite.svg, cleaned up and inlined as a symbol), drawn in four layers:
+     blue print shadow, red + cyan colour-split ghosts (follow the Colour split sliders), and the black wordmark */
+  .hero h1.wordmark{position:relative;width:min(78vw,720px);margin:0 auto;aspect-ratio:211.66667/82.226414;font-size:1rem;
+    left:-1%}   /* the tall letters lean right, so nudge left a touch to look centred (outline is exactly centred, the ink sits a bit right) */
+  .wm{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .wm.main{color:var(--ink)}
+  .wm.sh{color:var(--blue);transform:translate(1.1%,2.8%)}
+  .wm.r{color:rgba(255,30,70,.55);transform:translate(calc(var(--ca)*-1),calc(var(--cay)*.7));filter:blur(var(--cab))}
+  .wm.c{color:rgba(0,200,255,.55);transform:translate(var(--ca),calc(var(--cay)*-1));filter:blur(var(--cab))}
+  html.noca .wm.r,html.noca .wm.c{display:none}
   .hero p.sub{font-size:clamp(1.1rem,2.5vw,1.6rem);font-weight:700;margin-top:22px;opacity:.999}
-  .hero p.sub em{font-family:Georgia,serif;font-weight:400;color:var(--orange)}
+  .hero p.sub em{font-family:Georgia,serif;font-weight:400;color:var(--blue)}
   .sun{position:absolute;z-index:-1;width:min(60vw,520px);aspect-ratio:1;border-radius:50%;
     left:50%;top:40px;transform:translateX(-50%);
-    background:repeating-linear-gradient(var(--mustard) 0 14px,transparent 14px 22px);
+    background:repeating-linear-gradient(var(--sky) 0 14px,transparent 14px 22px);
     -webkit-mask:linear-gradient(#000,transparent 95%);mask:linear-gradient(#000,transparent 95%);
     opacity:.8}
 
   /* ---------- MARQUEE ---------- */
-  .marquee{background:var(--ink);color:var(--mustard);overflow:hidden;white-space:nowrap;
+  .marquee{background:var(--ink);color:var(--sky);overflow:hidden;white-space:nowrap;
     font-weight:900;text-transform:uppercase;font-size:1.3rem;padding:10px 0;
     transform:rotate(-1deg);margin:0 -10px}
   .marquee span{display:inline-block;animation:slide 28s linear infinite}
@@ -124,25 +135,27 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   section{padding:80px 0}
   h2{font-size:clamp(2.2rem,6vw,4.5rem);font-weight:900;text-transform:uppercase;
      letter-spacing:-.03em;line-height:.9;margin-bottom:12px}
-  .kicker{font-family:Georgia,serif;font-style:italic;font-size:1.2rem;margin-bottom:36px;color:var(--wood)}
+  .kicker{font-family:Georgia,serif;font-style:italic;font-size:1.2rem;margin-bottom:36px;color:var(--tire)}
 
   /* ---------- LISTEN ---------- */
   .listen{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:start}
-  .tv{background:var(--wood);padding:18px 18px 40px;border-radius:18px;
+  .tv{background:var(--tire);padding:18px 18px 40px;border-radius:18px;
       box-shadow:8px 8px 0 var(--ink);position:relative}
-  .tv::after{content:"● ● ▬▬▬";position:absolute;bottom:10px;right:20px;color:var(--mustard);letter-spacing:6px;font-size:.7rem}
+  .tv::after{content:"● ● ▬▬▬";position:absolute;bottom:10px;right:20px;color:var(--sky);letter-spacing:6px;font-size:.7rem}
   .screen{aspect-ratio:16/9;background:#111;border-radius:10px;display:grid;place-items:center;
-    color:var(--mustard);text-align:center;padding:16px;font-weight:800;
+    color:var(--sky);text-align:center;padding:16px;font-weight:800;
     background-image:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.35) 2px 3px)}
+  a.screen{text-decoration:none}
+  .streams{margin-top:30px;font-family:Georgia,serif;font-style:italic;font-size:1.1rem}
   .screen small{display:block;font-weight:400;opacity:.7;margin-top:6px}
   .tracks{list-style:none;counter-item:t}
   .tracks li{display:flex;gap:14px;align-items:baseline;border-bottom:3px solid var(--ink);padding:12px 0;font-weight:800}
-  .tracks li span{font-family:Georgia,serif;font-weight:400;font-style:italic;color:var(--orange)}
+  .tracks li span{font-family:Georgia,serif;font-weight:400;font-style:italic;color:var(--blue)}
   .tracks li b{margin-left:auto;font-weight:400;font-size:.85rem}
 
   /* ---------- SHOWROOM ---------- */
-  .showroom{background:var(--teal);color:var(--paper)}
-  .showroom .kicker{color:var(--mustard)}
+  .showroom{background:var(--steel);color:var(--paper)}
+  .showroom .kicker{color:var(--sky)}
   .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
   /* The card BOX is tilted (via ::before); the TEXT stays perfectly straight. Tilted text gets a
      one-pixel staircase on every vertical stroke and coloured LCD fringes, which read as a glitch
@@ -154,22 +167,26 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
         transform:rotate(var(--tilt,0deg));transition:transform .15s}
   .card:nth-child(odd){--tilt:-1.2deg} .card:nth-child(even){--tilt:1deg}
   .card:hover{transform:translateY(-6px)} .card:hover::before{transform:rotate(0)}
-  .card .no{font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--orange)}
+  .card .no{font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--blue)}
   .card h3{font-size:1.6rem;font-weight:900;text-transform:uppercase;line-height:1;margin:6px 0 10px}
   .card p{font-size:.95rem}
   .card .price{margin-top:12px;font-family:Georgia,serif;font-style:italic;border-top:2px dashed var(--ink);padding-top:8px}
 
   /* ---------- PLAY ---------- */
   .play{text-align:center}
-  .keys{display:inline-flex;position:relative;padding:16px 16px 22px;background:var(--wood);
+  .keys{display:inline-flex;position:relative;padding:16px 16px 22px;background:var(--tire);
         border-radius:10px;box-shadow:8px 8px 0 var(--ink);user-select:none;max-width:100%;overflow-x:auto}
   .key{width:54px;height:190px;background:#f6ecd4;border:2px solid var(--ink);border-radius:0 0 8px 8px;
        display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;
        font-weight:800;font-size:.8rem;cursor:pointer;position:relative;flex:0 0 auto}
-  .key.on{background:var(--mustard);transform:translateY(3px)}
+  .key.on{background:var(--sky);transform:translateY(3px)}
   .key.black{position:absolute;width:34px;height:115px;background:var(--ink);color:var(--paper);
        z-index:2;margin-left:-17px;top:16px}
-  .key.black.on{background:var(--orange)}
+  .key.black.on{background:var(--blue)}
+  .voices{margin-bottom:22px}
+  .voice{font:800 .85rem/1 inherit;font-family:inherit;text-transform:uppercase;letter-spacing:.1em;padding:10px 18px;margin:0 6px;
+    background:var(--paper);color:var(--ink);border:3px solid var(--ink);border-radius:30px;cursor:pointer}
+  .voice.on{background:var(--ink);color:var(--sky)}
   .hint{margin-top:18px;font-family:Georgia,serif;font-style:italic}
 
   /* ---------- ABOUT ---------- */
@@ -181,9 +198,8 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
     box-shadow:6px 6px 0 rgba(0,0,0,.35);transform:rotate(3deg)}
   .polaroid .img{position:relative;isolation:isolate;aspect-ratio:1;
       display:grid;place-items:center;font-weight:900;color:var(--ink);text-align:center;padding:10px}
-  .polaroid .img::before{content:"";position:absolute;inset:0;z-index:-1;
-      background:repeating-linear-gradient(45deg,var(--mustard) 0 12px,var(--orange) 12px 24px);
-      transform:translateX(2px) rotate(3deg)}
+  .polaroid .img{padding:0}
+  .polaroid .img img{display:block;width:100%;height:100%;object-fit:cover;transform:rotate(3deg) scale(.96);box-shadow:0 0 0 4px #fff}
   .polaroid p{font-family:"Brush Script MT",cursive;font-size:1.5rem;text-align:center;margin-top:10px}
   .about p{font-size:1.15rem;margin-bottom:16px}
   .chips span{display:inline-block;border:3px solid var(--ink);padding:3px 12px;margin:0 6px 8px 0;
@@ -191,7 +207,7 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
 
   /* ---------- FOOTER ---------- */
   footer{background:var(--ink);color:var(--paper);text-align:center;padding:60px 24px 90px}
-  footer .big{font-size:clamp(2rem,7vw,5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;color:var(--mustard)}
+  footer .big{font-size:clamp(2rem,7vw,5rem);font-weight:900;text-transform:uppercase;letter-spacing:-.03em;color:var(--sky)}
   footer a{color:var(--paper);margin:0 10px;font-weight:800;text-transform:uppercase;font-size:.85rem;letter-spacing:.1em}
   footer p{margin-top:16px;opacity:.6;font-size:.8rem}
 
@@ -201,7 +217,7 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   html.nosoft #page{filter:url(#wobble)}
   html.nowob.nosoft #page{filter:none}          /* both off = no filter at all, zero cost */
   html.nograin .noise{display:none}             /* display:none also stops the grain animation */
-  .dial .fx{width:auto;margin:0;accent-color:var(--orange)}
+  .dial .fx{width:auto;margin:0;accent-color:var(--blue)}
 
   /* grain control */
   .dial{position:fixed;right:14px;bottom:14px;z-index:200;background:var(--paper);color:var(--ink);
@@ -209,7 +225,7 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
     letter-spacing:.1em;box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column;gap:6px}
   .dial label{display:flex;gap:8px;align-items:center}
   .dial output{min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
-  .dial input{accent-color:var(--orange);width:90px}
+  .dial input{accent-color:var(--blue);width:90px}
 
   @media(max-width:760px){
     .listen,.about{grid-template-columns:1fr}
@@ -232,41 +248,44 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
     <feDisplacementMap id="wobscale" in="SourceGraphic" in2="m" scale="0" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
 </svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wm" viewBox="0 0 211.66667 82.226414"><g style="display:inline" transform="matrix(1.1848817,0,0,1.1848817,-19.566651,-84.286767)"> <g style="font-size:192px;letter-spacing:0px;white-space:pre;fill:currentColor;fill-opacity:1" transform="matrix(0.57462497,0,0,0.57462497,-37.970587,-116.26213)" aria-label="mhl"> <path style="font-style:italic;font-family:Gourier;-inkscape-font-specification:'Gourier Italic';text-align:center;text-anchor:middle;fill:currentColor;fill-opacity:1" d="m 112.28883,364.32906 h 22.848 l -1.344,6.528 c 7.552,-5.76 14.4,-8.64 20.544,-8.64 3.456,0 6.4,0.768 8.832,2.304 2.56,1.536 4.224,2.944 4.992,4.224 0.768,1.28 1.664,3.072 2.688,5.376 2.816,-2.432 5.056,-4.288 6.72,-5.568 1.792,-1.408 4.352,-2.816 7.68,-4.224 3.456,-1.408 6.848,-2.112 10.176,-2.112 4.864,0 8.96,1.536 12.288,4.608 3.328,3.072 4.992,7.04 4.992,11.904 0,2.944 -0.704,8.256 -2.112,15.936 l -9.408,43.2 h 12.096 l -1.92,9.024 h -21.504 l 11.328,-52.224 c 1.408,-6.4 2.112,-11.136 2.112,-14.208 0,-0.896 -0.192,-1.856 -0.576,-2.88 -0.256,-1.152 -1.152,-2.368 -2.688,-3.648 -1.536,-1.28 -3.456,-1.92 -5.76,-1.92 -6.912,0 -14.336,4.224 -22.272,12.672 l -11.136,53.184 h 11.904 l -1.92,9.024 h -21.312 l 11.328,-53.376 c 1.152,-4.608 1.728,-8.64 1.728,-12.096 0,-0.768 -0.128,-1.664 -0.384,-2.688 -0.256,-1.152 -1.216,-2.56 -2.88,-4.224 -1.536,-1.664 -3.712,-2.496 -6.528,-2.496 -6.4,0 -13.376,3.584 -20.928,10.752 l -11.712,55.104 h 13.632 l -1.92,9.024 H 94.816829 l 1.920359,-9.02409 h 13.823482 l 13.82416,-64.51191 -13.824,3.1e-4 z" /> <path style="font-style:italic;font-family:Gourier;-inkscape-font-specification:'Gourier Italic';text-align:center;letter-spacing:-17.8238px;text-anchor:middle;fill:currentColor;fill-opacity:1" d="m 240.5449,328.42506 28.8,-2.304 -10.176,49.344 q 20.736,-13.824 34.56,-13.824 9.024,0 16.32,6.144 7.296,5.952 7.296,16.512 0,3.264 -1.152,10.176 l -9.408,43.392 h 16.32 l -2.112,9.024 h -42.048 l 1.728,-9.024 h 16.704 l 9.408,-43.392 q 1.152,-4.608 1.152,-10.56 0,-5.376 -4.416,-8.832 -4.416,-3.648 -10.368,-3.648 -14.4,0 -36.864,15.936 l -10.752,50.496 h 15.744 l -2.112,9.024 h -41.28 l 1.728,-9.024 h 16.32 l 21.696,-101.76 -18.24,1.344 z" /> <path style="font-style:italic;font-family:Gourier;-inkscape-font-specification:'Gourier Italic';text-align:center;text-anchor:middle;fill:currentColor;fill-opacity:1" d="m 353.08918,332.26506 42.048,-2.688 -23.04,108.288 h 33.6 l -1.92,9.024 h -76.224 l 1.92,-9.024 h 33.6 l 20.928,-99.072 -31.872,2.304 z" /> </g> <path style="font-style:italic;font-weight:bold;font-size:32.4204px;font-family:Gourier;-inkscape-font-specification:'Gourier Bold Italic';text-align:center;letter-spacing:-4.32569px;word-spacing:0px;text-anchor:middle;fill:currentColor;fill-opacity:1;stroke-width:0.243152" d="m 85.367937,117.76919 h 7.489112 l -2.561212,12.02796 h 5.414207 l -0.583567,2.65848 h -13.77867 l 0.583567,-2.65848 h 5.511468 l 1.977645,-9.36949 H 84.78437 Z m 4.636117,-2.82058 0.907771,-4.27949 h 3.436562 l -0.875351,4.27949 z" aria-label="i" /> <path style="font-style:italic;font-size:53.2739px;font-family:Gourier;-inkscape-font-specification:'Gourier Italic';text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:currentColor;fill-opacity:1;stroke-width:0.399555" d="m 166.79728,116.74292 -2.71697,13.2652 h 4.63483 l -0.53274,2.50387 h -7.40508 l 0.63929,-3.03661 q -2.13095,1.17203 -3.40953,1.81131 -1.2253,0.63929 -3.40953,1.27858 -2.18423,0.69256 -4.26191,0.69256 -3.08989,0 -5.06102,-1.75804 -1.97113,-1.81131 -1.97113,-4.47501 0,-3.40953 3.4628,-6.33959 3.4628,-2.98334 9.8024,-2.98334 3.40953,0 7.24525,0.69256 l 0.26637,-1.65149 q 0.26637,-1.33185 0.26637,-2.29078 0,-1.27857 -1.27858,-2.29078 -1.27857,-1.06547 -4.15536,-1.06547 -3.62263,0 -9.5893,2.2375 l -0.53274,-2.4506 q 6.33959,-2.34405 10.76132,-2.34405 3.24971,0 5.43394,1.43839 2.18423,1.38513 2.18423,4.04882 0,0.47947 -0.37291,2.71697 z m -4.68811,9.42948 1.17203,-5.32739 q -3.51608,-0.58601 -6.65924,-0.58601 -2.98334,0 -5.16757,0.69256 -2.18423,0.69256 -3.24971,1.81131 -1.06547,1.06548 -1.54494,2.07768 -0.47946,1.01221 -0.47946,1.91786 0,1.81131 1.38512,2.87679 1.43839,1.06548 3.14316,1.06548 2.50387,0 5.80685,-1.38512 3.35626,-1.4384 5.59376,-3.14316 z" aria-label="a" /> </g></symbol></svg>
 <div id="page">
 <nav>
-  <div>Mihal Records</div>
+  <a class="brand" href="#"><img src="logo.jpg" alt="mihal"><span>Mihal Records</span></a>
   <div class="links"><a href="#listen">Listen</a><a href="#showroom">Furniture</a><a href="#play">Play</a><a href="#about">About</a></div>
 </nav>
 
 <header class="hero">
   <div class="sun"></div>
-  <div class="tag">Keys · Drums · Trumpet (sort of)</div>
-  <h1 class="misprint">Mihal</h1>
-  <p class="sub">Pianist. Electric-furniture enthusiast. <em>Please sit on the Rhodes.</em></p>
+  <div class="tag">Keys · Rhodes · Wurlitzer · Low-volume funk</div>
+  <h1 class="wordmark" aria-label="Mihal"><svg class="wm sh" viewBox="0 0 211.66667 82.226414" aria-hidden="true"><use href="#wm"/></svg><svg class="wm r" viewBox="0 0 211.66667 82.226414" aria-hidden="true"><use href="#wm"/></svg><svg class="wm c" viewBox="0 0 211.66667 82.226414" aria-hidden="true"><use href="#wm"/></svg><svg class="wm main" viewBox="0 0 211.66667 82.226414" aria-hidden="true"><use href="#wm"/></svg></h1>
+  <p class="sub">Low volume funk. Electric-furniture enthusiast. <em>Please sit on the Rhodes. Or the Wurlitzer.</em></p>
 </header>
 
 <div class="marquee"><span>
-  ★ Now playing: your favourite electric piano ★ Rhodes ★ Wurlitzer ★ Clavinet ★ Fender bass? maybe ★ Now playing: your favourite electric piano ★ Rhodes ★ Wurlitzer ★ Clavinet ★ Fender bass? maybe
-  ★ Now playing: your favourite electric piano ★ Rhodes ★ Wurlitzer ★ Clavinet ★ Fender bass? maybe ★ Now playing: your favourite electric piano ★ Rhodes ★ Wurlitzer ★ Clavinet ★ Fender bass? maybe
+   ★ Low volume funk ★ Rhodes ★ Wurlitzer ★ Nothing can stop the Groof ★ Reface CP ★ Pipe organs, sometimes ★ Low volume funk ★ Rhodes ★ Wurlitzer ★ Nothing can stop the Groof ★ Reface CP ★ Pipe organs, sometimes ★ Low volume funk ★ Rhodes ★ Wurlitzer ★ Nothing can stop the Groof ★ Reface CP ★ Pipe organs, sometimes
+   ★ Low volume funk ★ Rhodes ★ Wurlitzer ★ Nothing can stop the Groof ★ Reface CP ★ Pipe organs, sometimes ★ Low volume funk ★ Rhodes ★ Wurlitzer ★ Nothing can stop the Groof ★ Reface CP ★ Pipe organs, sometimes ★ Low volume funk ★ Rhodes ★ Wurlitzer ★ Nothing can stop the Groof ★ Reface CP ★ Pipe organs, sometimes
 </span></div>
 
 <section id="listen">
   <div class="wrap">
-    <h2>Watch &amp; <span style="color:var(--orange)">Listen</span></h2>
-    <p class="kicker">Straight from the living room, no fancy studio.</p>
+    <h2>Watch &amp; <span style="color:var(--blue)">Listen</span></h2>
+    <p class="kicker">Low volume, high groove. Recorded wherever the furniture happens to be.</p>
     <div class="listen">
       <div class="tv">
-        <!-- Replace this .screen with your YouTube iframe:
+        <!-- To embed a video instead, swap the link below for:
              <iframe src="https://www.youtube.com/embed/VIDEO_ID" allowfullscreen style="width:100%;aspect-ratio:16/9;border:0;border-radius:10px"></iframe> -->
-        <div class="screen"><div>▶ LATEST VIDEO<small>(drop your YouTube embed here)</small></div></div>
+        <a class="screen" href="https://www.youtube.com/@mihalmusic" target="_blank" rel="noopener"><div>▶ MIHAL ON YOUTUBE<small>covers, originals &amp; one very creepy pipe organ</small></div></a>
       </div>
       <ol class="tracks">
-        <li><span>01</span> Song Title One <b>3:12</b></li>
-        <li><span>02</span> Another Groove <b>2:48</b></li>
-        <li><span>03</span> Tines &amp; Feelings <b>4:05</b></li>
-        <li><span>04</span> Trumpet Was An Accident <b>1:59</b></li>
+        <li><span>01</span> Idle Sky <b>single</b></li>
+        <li><span>02</span> Unpaved <b>3 songs</b></li>
+        <li><span>03</span> Feastly <b>2:13</b></li>
+        <li><span>04</span> Nate State <b>3:46</b></li>
+        <li><span>05</span> Ursus <b>4:16</b></li>
       </ol>
     </div>
+    <p class="streams">Also on <a href="https://mihalmusic.bandcamp.com" target="_blank" rel="noopener">Bandcamp</a> · <a href="https://open.spotify.com/artist/65cyFXGIFXnvLFLvRUCOE8" target="_blank" rel="noopener">Spotify</a> · <a href="https://soundcloud.com/mihalmusic" target="_blank" rel="noopener">SoundCloud</a> · <a href="https://music.apple.com/de/artist/mihal/1841942298" target="_blank" rel="noopener">Apple Music</a></p>
   </div>
 </section>
 
@@ -276,19 +295,20 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
     <p class="kicker">A tasteful catalogue of things Mihal would happily sit at all day.</p>
     <div class="cards">
       <div class="card"><div class="no">Model No. 01</div><h3>Fender Rhodes</h3><p>Hammers, tines, a pickup, and a warm bark when you lean in. The sofa of the family.</p><div class="price">Comfort: ★★★★★</div></div>
-      <div class="card"><div class="no">Model No. 02</div><h3>Wurlitzer</h3><p>Reeds. Grit. Slightly rude at high volume. The armchair with opinions.</p><div class="price">Comfort: ★★★★☆</div></div>
-      <div class="card"><div class="no">Model No. 03</div><h3>Clavinet</h3><p>Technically a keyboard, spiritually a cheese grater with funk. Dining chair.</p><div class="price">Comfort: ★★★☆☆</div></div>
-      <div class="card"><div class="no">Model No. 04</div><h3>Your Pick</h3><p>Pianet? Farfisa? CP-70? Edit these cards to match your actual collection.</p><div class="price">Comfort: ask Mihal</div></div>
+      <div class="card"><div class="no">Model No. 02</div><h3>Wurlitzer</h3><p>Reeds. Grit. Slightly rude at high volume, tremolo on, eyebrow raised. The armchair with opinions, and my other great love.</p><div class="price">Comfort: ★★★★★</div></div>
+      <div class="card"><div class="no">Model No. 03</div><h3>Yamaha Reface CP</h3><p>Pocket-sized, runs on batteries, lives in a backpack. The camping chair of the family. Tee Time sounds great on it.</p><div class="price">Comfort: ★★★★☆</div></div>
+      <div class="card"><div class="no">Model No. 04</div><h3>Pipe Organ</h3><p>Not really furniture, more of a building. Sat on one anyway. Turning it off makes noises. Half a million people watched.</p><div class="price">Comfort: ★★☆☆☆ (cold church)</div></div>
     </div>
   </div>
 </section>
 
 <section id="play" class="play">
   <div class="wrap">
-    <h2>Try the <span style="color:var(--teal)">Rhodes</span></h2>
+    <h2>Try the <span style="color:var(--steel)" id="voicename">Rhodes</span></h2>
     <p class="kicker">Tap the keys, or use A S D F G H J K (and W E T Y U for the black ones).</p>
+    <div class="voices"><button class="voice on" data-voice="rhodes">Rhodes</button><button class="voice" data-voice="wurli">Wurlitzer</button></div>
     <div class="keys" id="keys"></div>
-    <p class="hint">Sound is synthesised in your browser. No samples, no downloads.</p>
+    <p class="hint">Both pianos are synthesised in your browser. No samples, no downloads. (Close enough, never quite the real thing.)</p>
   </div>
 </section>
 
@@ -297,12 +317,12 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
     <div>
       <h2>Hi, I'm Mihal.</h2>
       <p class="kicker">Keyboard first, everything else second.</p>
-      <p>I play piano and way too many electric pianos. I also bang on drums a bit and blow a trumpet when nobody's complaining.</p>
-      <p>Big fan of tight grooves, short songs, and the idea that a good tune doesn't need a big production. <em>(Yes, you can probably guess which band.)</em></p>
-      <div class="chips"><span>Piano</span><span>Rhodes</span><span>Wurli</span><span>Drums-ish</span><span>Trumpet-ish</span></div>
+      <p>Piano, and way too many electric pianos. The Rhodes and the Wurlitzer are the two great loves, with a Yamaha Reface CP in the backpack for everything else. I play drums a bit too.</p>
+      <p>Based in Germany, recording low volume funk, short and tight, and covering the band you can probably guess (<em>Vulfpeck, yes</em>). Nothing can stop the Groof.</p>
+      <div class="chips"><span>Piano</span><span>Rhodes</span><span>Wurlitzer</span><span>Reface CP</span><span>Drums-ish</span></div>
     </div>
     <div class="polaroid">
-      <div class="img">PUT A PHOTO<br>OF YOU + A RHODES<br>HERE</div>
+      <div class="img"><img src="me.jpg" alt="Mihal playing a keyboard"></div>
       <p>me &amp; the furniture</p>
     </div>
   </div>
@@ -311,9 +331,13 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
 <footer>
   <div class="big">mihalrecords.com</div>
   <div style="margin-top:20px">
-    <a href="#">YouTube</a><a href="#">Instagram</a><a href="#">Email</a>
+    <a href="https://www.youtube.com/@mihalmusic" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://mihalmusic.bandcamp.com" target="_blank" rel="noopener">Bandcamp</a>
+    <a href="https://open.spotify.com/artist/65cyFXGIFXnvLFLvRUCOE8" target="_blank" rel="noopener">Spotify</a>
+    <a href="https://soundcloud.com/mihalmusic" target="_blank" rel="noopener">SoundCloud</a>
+    <a href="https://music.apple.com/de/artist/mihal/1841942298" target="_blank" rel="noopener">Apple Music</a>
   </div>
-  <p>© Mihal Records. Made with a bit of noise on purpose.</p>
+  <p>© Mihal Records. Low volume funk, made with a bit of noise on purpose.</p>
 </footer>
 </div>
 
@@ -376,11 +400,25 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   document.querySelectorAll('.fx').forEach(c=>{c.checked=SETTINGS[FX[c.dataset.fx][0]].on; c.addEventListener('change',applyFx)});
   applyFx();
 
-  // tiny Rhodes-ish FM synth
-  let ctx;
+  // tiny electric-piano synth with two voices: Rhodes (FM bell + warm body) and Wurlitzer (reedy, buzzy, with tremolo)
+  let ctx, voice='rhodes';
   function note(freq){
     ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
     const t=ctx.currentTime, out=ctx.createGain();
+    if(voice==='wurli'){
+      // reeds: triangle + a little square for bite, low-passed, quick bark then a short sustain, 5.5Hz tremolo
+      const tri=ctx.createOscillator(), sq=ctx.createOscillator(), sqg=ctx.createGain(), lp=ctx.createBiquadFilter(), trem=ctx.createGain(), lfo=ctx.createOscillator(), lfog=ctx.createGain();
+      tri.type='triangle'; sq.type='square'; tri.frequency.value=freq; sq.frequency.value=freq*2.003;
+      sqg.gain.value=.22;
+      lp.type='lowpass'; lp.frequency.setValueAtTime(freq*9,t); lp.frequency.exponentialRampToValueAtTime(freq*3,t+.5); lp.Q.value=2.5;
+      trem.gain.value=.8; lfo.frequency.value=5.5; lfog.gain.value=.2; lfo.connect(lfog).connect(trem.gain);
+      tri.connect(lp); sq.connect(sqg).connect(lp); lp.connect(trem).connect(out);
+      out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(.4,t+.006);
+      out.gain.exponentialRampToValueAtTime(.12,t+.25); out.gain.exponentialRampToValueAtTime(.001,t+1.6);
+      out.connect(ctx.destination);
+      [tri,sq,lfo].forEach(o=>{o.start(t);o.stop(t+1.7)});
+      return;
+    }
     const car=ctx.createOscillator(), mod=ctx.createOscillator(), idx=ctx.createGain();
     car.frequency.value=freq; mod.frequency.value=freq*14;           // tine "bell"
     idx.gain.setValueAtTime(freq*3,t); idx.gain.exponentialRampToValueAtTime(freq*.02,t+.35);
@@ -390,10 +428,12 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
     car.connect(out);
     out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(.35,t+.008);
     out.gain.exponentialRampToValueAtTime(.001,t+2.2);
-    const trem=ctx.createGain(); trem.gain.value=1;
     out.connect(ctx.destination);
     [car,mod,body].forEach(o=>{o.start(t);o.stop(t+2.3)});
   }
+  document.querySelectorAll('.voice').forEach(b=>b.addEventListener('click',()=>{
+    voice=b.dataset.voice; document.querySelectorAll('.voice').forEach(x=>x.classList.toggle('on',x===b));
+    $('voicename').textContent=voice==='wurli'?'Wurlitzer':'Rhodes'; note(261.63)}));
 
   // keyboard layout: one octave + a bit, starting at C4
   const layout=[
