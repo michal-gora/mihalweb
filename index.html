@@ -24,6 +24,11 @@ const SETTINGS = {
   splitHeight:  {          value:1.5  },   // vertical drift of the ghosts in px, 0 to 4
 };
 
+/* The little controls box (bottom right, with all the sliders). false = hidden, true = shown.
+   The effects still use the values above either way. */
+const SHOW_CONTROLS = false;
+document.documentElement.classList.toggle('show-controls', SHOW_CONTROLS);
+
 /* Firefox draws SVG filters and big blurs on the CPU, which makes the wobble and the softness blur very slow there.
    So on Firefox these effects start switched OFF (the checkboxes still let you turn them on). Add names here to
    change which effects Firefox skips, or make the list empty ([]) to treat Firefox like any other browser. */
@@ -215,6 +220,9 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   @media (max-width:1000px){.voices{max-width:400px}}   /* narrower windows wrap evenly (3 + 2) instead of 4 + 1 */
   .voice.on{background:var(--ink);color:var(--sky)}
   .hint{margin-top:18px;font-family:Georgia,serif;font-style:italic}
+  .learn{margin-top:26px;font-weight:800}
+  .learn a{display:inline-block;margin-left:6px;padding:8px 16px;border:3px solid var(--ink);border-radius:30px;background:var(--paper);color:var(--ink);text-decoration:none;box-shadow:4px 4px 0 var(--ink);transition:transform .1s,box-shadow .1s}
+  .learn a:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink);color:var(--blue)}
 
   /* ---------- ABOUT ---------- */
   .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
@@ -249,7 +257,8 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   /* grain control */
   .dial{position:fixed;right:14px;bottom:14px;z-index:200;background:var(--paper);color:var(--ink);
     border:3px solid var(--ink);padding:6px 12px;font-size:.7rem;font-weight:800;text-transform:uppercase;
-    letter-spacing:.1em;box-shadow:4px 4px 0 var(--ink);display:flex;flex-direction:column;gap:6px}
+    letter-spacing:.1em;box-shadow:4px 4px 0 var(--ink);display:none;flex-direction:column;gap:6px}
+  html.show-controls .dial{display:flex}
   .dial label{display:flex;gap:8px;align-items:center}
   .dial output{min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
   .dial input{accent-color:var(--blue);width:90px}
@@ -279,7 +288,7 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
 <div id="page">
 <nav>
   <a class="brand" href="#"><img src="logo.jpg" alt="mihal"><span>Mihal Records</span></a>
-  <div class="links"><a href="#listen">Listen</a><a href="#showroom">Furniture</a><a href="#play">Play</a><a href="#about">About</a></div>
+  <div class="links"><a href="#listen">Listen</a><a href="#showroom">Furniture</a><a href="#play">Play</a><a href="https://learn.mihalrecords.com" target="_blank" rel="noopener">Learn</a><a href="#about">About</a></div>
 </nav>
 
 <header class="hero">
@@ -322,7 +331,7 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
       <div class="card"><div class="no">Model No. 01</div><h3>Piano</h3><p>Upright, grand, or the one in a stairwell with three dead keys. Hammers on strings, no cable required. Where it all started, and I'm not leaving.</p><div class="price">Comfort: ★★★★★</div></div>
       <div class="card"><div class="no">Model No. 02</div><h3>Rhodes</h3><p>Hammers, tines, a pickup, and a warm bark when you lean in. The sofa of the family.</p><div class="price">Comfort: ★★★★★</div></div>
       <div class="card"><div class="no">Model No. 03</div><h3>Wurlitzer</h3><p>Reeds. Grit. Slightly rude at high volume, tremolo on, eyebrow raised. The armchair with opinions, and my other great love.</p><div class="price">Comfort: ★★★★★</div></div>
-      <div class="card"><div class="no">Model No. 04</div><h3>Organ</h3><p>Two kinds. The big one has pipes, a lot of air and a church around it. The other one has drawbars, a spinning speaker and zero respect for low volume.</p><div class="price">Comfort: ★★★★☆ (bring a jumper)</div></div>
+      <div class="card"><div class="no">Model No. 04</div><h3>Organ</h3><p>Two kinds. The big one has pipes, a lot of air and a church around it. The other one has drawbars, a spinning speaker and zero respect for low volume.</p><div class="price">Comfort: ★★★★☆<br>(bring a jumper)</div></div>
     </div>
   </div>
 </section>
@@ -334,6 +343,7 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
     <div class="voices"><button class="voice" data-voice="piano">Piano</button><button class="voice on" data-voice="rhodes">Rhodes</button><button class="voice" data-voice="wurli">Wurlitzer</button><button class="voice" data-voice="organ">Hammond organ</button><button class="voice" data-voice="pipe">Pipe organ</button></div>
     <div class="keys" id="keys"></div>
     <p class="hint">The sounds are synthesised in your browser. No samples, no downloads. (Close enough, never quite the real thing.)</p>
+    <p class="learn">Want to know what you're playing? <a href="https://learn.mihalrecords.com" target="_blank" rel="noopener">Scales, chords and a quiz at learn.mihalrecords.com &rarr;</a></p>
   </div>
 </section>
 
@@ -361,6 +371,7 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
     <a href="https://open.spotify.com/artist/65cyFXGIFXnvLFLvRUCOE8" target="_blank" rel="noopener">Spotify</a>
     <a href="https://soundcloud.com/mihalmusic" target="_blank" rel="noopener">SoundCloud</a>
     <a href="https://music.apple.com/de/artist/mihal/1841942298" target="_blank" rel="noopener">Apple Music</a>
+    <a href="https://learn.mihalrecords.com" target="_blank" rel="noopener">Learn</a>
   </div>
   <p>© Mihal Records. Low volume funk, made with a bit of noise on purpose.</p>
 </footer>
@@ -425,73 +436,150 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   document.querySelectorAll('.fx').forEach(c=>{c.checked=SETTINGS[FX[c.dataset.fx][0]].on; c.addEventListener('change',applyFx)});
   applyFx();
 
-  // tiny synth with five voices: Rhodes (FM bell + warm body), Wurlitzer (reedy, buzzy, tremolo), a plain piano, a drawbar organ and a flute-pipe organ with reverb (both organs sustain while the key is held; note() then returns a release function)
-  let ctx, voice='rhodes';
+  // ---------- synth ----------
+  // Five voices, all built from oscillators and noise: Piano (inharmonic partials, paired strings, hammer, damper),
+  // Rhodes (two FM tine layers through an asymmetric "pickup" curve, auto-pan), Wurlitzer (reed through a hard asymmetric curve, amplitude tremolo),
+  // Hammond-style organ (nine drawbars, percussion, key click, preamp drive, rotating-speaker effect) and a flute pipe organ (two ranks, chiff, wind, hall reverb).
+  // note(freq) returns a release function for the voices that sustain while the key is held (piano and both organs).
+  function makeSynth(ctx){
+    const rnd=(a,b)=>a+Math.random()*(b-a), cent=c=>Math.pow(2,c/1200);
+    const master=ctx.createGain(); master.gain.value=.9;
+    const comp=ctx.createDynamicsCompressor(); comp.threshold.value=-16; comp.knee.value=20; comp.ratio.value=3; comp.attack.value=.005; comp.release.value=.25;
+    master.connect(comp).connect(ctx.destination);
+
+    // reverbs: decaying noise, one-pole low-passed so the tail gets darker as it fades
+    function ir(sec,pow,dark){
+      const n=Math.floor(ctx.sampleRate*sec), b=ctx.createBuffer(2,n,ctx.sampleRate);
+      for(let c=0;c<2;c++){const d=b.getChannelData(c); let lp=0; for(let i=0;i<n;i++){lp+=((Math.random()*2-1)*Math.pow(1-i/n,pow)-lp)*dark; d[i]=lp*2.2}}
+      return b;
+    }
+    function reverb(sec,pow,dark,level){
+      const inp=ctx.createGain(), cv=ctx.createConvolver(), out=ctx.createGain(); cv.buffer=ir(sec,pow,dark); out.gain.value=level;
+      inp.connect(cv).connect(out).connect(master); return inp;
+    }
+    const room=reverb(1.2,3,.4,.55), hall=reverb(3.4,2.2,.25,.6);
+    const send=(node,amt,rv)=>{const g=ctx.createGain(); g.gain.value=amt; node.connect(g).connect(rv||room)};
+
+    // asymmetric soft clipper: the even harmonics are what make a pickup "bark"
+    function shaper(k,bias){
+      const n=2048, c=new Float32Array(n), off=Math.tanh(bias); let mx=0;
+      for(let i=0;i<n;i++){const x=i/(n-1)*2-1; c[i]=Math.tanh(k*x+bias)-off; mx=Math.max(mx,Math.abs(c[i]))}
+      for(let i=0;i<n;i++) c[i]/=mx;
+      const s=ctx.createWaveShaper(); s.curve=c; s.oversample='2x'; return s;
+    }
+    const nbuf=(()=>{const b=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate), d=b.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1; return b})();
+    function burst(t,{type='bandpass',f=1000,q=1,dur=.03,gain=.1,to}){
+      const s=ctx.createBufferSource(), fl=ctx.createBiquadFilter(), g=ctx.createGain(); s.buffer=nbuf; fl.type=type; fl.frequency.value=f; fl.Q.value=q;
+      g.gain.setValueAtTime(gain,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur); s.connect(fl).connect(g).connect(to); s.start(t,rnd(0,.5),dur+.02);
+    }
+    const osc=(type,f)=>{const o=ctx.createOscillator(); o.type=type; o.frequency.value=f; return o};
+    const gain=v=>{const g=ctx.createGain(); g.gain.value=v; return g};
+    const lowFall=f=>Math.pow(Math.min(1,261.63/f),.45);       // higher notes ring for less time
+
+    const buses={};
+    function bus(name,make){return buses[name]||(buses[name]=make())}
+
+    // ---- Rhodes ----
+    function rhodes(f,t){
+      const b=bus('rhodes',()=>{const g=gain(1), p=ctx.createStereoPanner(), l=osc('sine',4.4), lg=gain(.32); l.connect(lg).connect(p.pan); l.start(); g.connect(p).connect(master); send(p,.22); return g});
+      const v=rnd(.8,1), T=(2.4*lowFall(f))+.6, out=ctx.createGain(), pick=shaper(1.25,.14), lp=ctx.createBiquadFilter();
+      lp.type='lowpass'; lp.frequency.setValueAtTime(Math.min(f*6.5,5200),t); lp.frequency.exponentialRampToValueAtTime(Math.max(f*2.6,700),t+1.2); lp.Q.value=.35;
+      const body=osc('sine',f*cent(rnd(-1.5,1.5))), bm=osc('sine',f), bi=gain(0);                 // 1:1 FM = the warm growl, strongest when struck hard
+      bi.gain.setValueAtTime(f*1.05*v,t); bi.gain.exponentialRampToValueAtTime(f*.12,t+1.4); bm.connect(bi).connect(body.frequency);
+      const tine=osc('sine',f*cent(rnd(-1,1))), tm=osc('sine',f*14), ti=gain(0), tg=gain(.05);     // 14:1 FM = the short metallic ping
+      ti.gain.setValueAtTime(f*.6*v,t); ti.gain.exponentialRampToValueAtTime(f*.01,t+.07); tm.connect(ti).connect(tine.frequency); tine.connect(tg);
+      const bg=gain(1); body.connect(bg); bg.connect(pick); tg.connect(pick); pick.connect(lp).connect(out);
+      out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(.34*v,t+.006);
+      out.gain.exponentialRampToValueAtTime(.14*v,t+.4); out.gain.exponentialRampToValueAtTime(.0003,t+T);
+      out.connect(b);
+      burst(t,{type:'lowpass',f:700,dur:.035,gain:.05,to:b});
+      [body,bm,tine,tm].forEach(o=>{o.start(t);o.stop(t+T+.1)});
+    }
+
+    // ---- Wurlitzer ----
+    function wurli(f,t){
+      const b=bus('wurli',()=>{const g=gain(.82), l=osc('sine',5.7), lg=gain(.22); l.connect(lg).connect(g.gain); l.start(); g.connect(master); send(g,.14); return g});
+      const v=rnd(.8,1), T=(2.4*lowFall(f))+.6, out=ctx.createGain(), reed=shaper(3,.38), hp=ctx.createBiquadFilter(), lp=ctx.createBiquadFilter();
+      const a=osc('triangle',f*cent(rnd(-2,2))), s=osc('sine',f), h2=osc('sine',f*2.01), h2g=gain(0), sg=gain(.7), ag=gain(.8);
+      h2g.gain.setValueAtTime(.35*v,t); h2g.gain.exponentialRampToValueAtTime(.01,t+.25); h2.connect(h2g);
+      a.connect(ag); s.connect(sg); ag.connect(reed); sg.connect(reed); h2g.connect(reed);
+      hp.type='highpass'; hp.frequency.value=80; lp.type='lowpass'; lp.Q.value=1.6; lp.frequency.setValueAtTime(Math.min(f*11,9000),t); lp.frequency.exponentialRampToValueAtTime(f*3.2,t+.7);
+      reed.connect(hp).connect(lp).connect(out);
+      out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(.5*v,t+.003); out.gain.exponentialRampToValueAtTime(.17*v,t+.35); out.gain.exponentialRampToValueAtTime(.0003,t+T);
+      out.connect(b);
+      burst(t,{type:'bandpass',f:1800,q:.8,dur:.02,gain:.05,to:b});
+      [a,s,h2].forEach(o=>{o.start(t);o.stop(t+T+.1)});
+    }
+
+    // ---- Piano ----
+    function piano(f,t){
+      const hi=Math.max(0,Math.min(1,Math.log2(f/261.63))), v=rnd(.75,1), N=Math.max(4,Math.min(16,Math.floor((9500-4800*hi)/f))), B=.00028*(1-.6*hi), out=ctx.createGain(), lp=ctx.createBiquadFilter(), rel=ctx.createGain();
+      lp.type='lowpass'; lp.Q.value=.3; lp.frequency.setValueAtTime((2200+v*2600)*(1-.35*hi)*Math.min(1.6,Math.pow(f/261.63,.3)),t); lp.frequency.exponentialRampToValueAtTime(Math.max(f*(2.2-.6*hi),900),t+1.1-.5*hi);
+      const oscs=[], T0=9*Math.pow(Math.min(1,261.63/f),.45+.5*hi)+.8;
+      for(let n=1;n<=N;n++){
+        const fn=n*f*Math.sqrt(1+B*n*n), amp=(1/Math.pow(n,1.25+.55*hi))*(.25+.75*Math.abs(Math.sin(Math.PI*n/8.3)))*(1+(v-.8)*.6*(n>3?1:0));   // hammer strikes ~1/8 along the string
+        const Tn=T0/(1+.9*Math.pow(n,1.3)), strings=n<=3?2:1;
+        for(let k=0;k<strings;k++){
+          const o=osc('sine',fn*cent(strings===2?(k?rnd(.5,1.3):-rnd(.5,1.3))*(1-.6*hi):0)), g=ctx.createGain(), A=.55*amp/strings;
+          g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(A,t+.002);
+          g.gain.exponentialRampToValueAtTime(A*.5,t+Math.min(.18,Tn*.2)); g.gain.exponentialRampToValueAtTime(A*.003,t+Tn+.2);
+          o.connect(g).connect(out); o.start(t); o.stop(t+Tn+.3); oscs.push(o);
+        }
+      }
+      out.connect(lp).connect(rel); rel.gain.value=1; rel.connect(master); send(rel,.3);
+      burst(t,{type:'bandpass',f:Math.min(f*4,5000),q:.9,dur:.03,gain:.09*v*(1-.6*hi),to:rel});     // hammer
+      burst(t,{type:'lowpass',f:500,dur:.05,gain:.07*v,to:rel});                          // felt thump
+      return ()=>{const r=ctx.currentTime; rel.gain.cancelScheduledValues(r); rel.gain.setValueAtTime(rel.gain.value,r); rel.gain.exponentialRampToValueAtTime(.001,r+.55); oscs.forEach(o=>{try{o.stop(r+.6)}catch(e){}})};
+    }
+
+    // ---- Hammond-style organ ----
+    const RATIO=[1,2,3,4,6,8,10,12,16], DRAW=[.55,.6,.5,.34,0,.2,0,0,.1];      // 16' 8' 5 1/3' 4' 2 2/3' 2' 1 3/5' 1 1/3' 1', pitched so the 16' sounds at the played note
+    function hammondBus(){
+      const inp=ctx.createGain(), drive=shaper(1.6,.06), lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=6200;
+      const lfo=osc('sine',5.9); lfo.start();
+      inp.connect(drive).connect(lp);
+      [[-1,-.75],[1,.75]].forEach(([sgn,pan])=>{                                  // two "microphones" on the rotating horn: pitch (delay) and level swing in opposite directions
+        const d=ctx.createDelay(.02), amp=gain(.78), pn=ctx.createStereoPanner(), dg=gain(sgn*.0003), ag=gain(sgn*.12); d.delayTime.value=.0025; pn.pan.value=pan;
+        lfo.connect(dg).connect(d.delayTime); lfo.connect(ag).connect(amp.gain); lp.connect(d).connect(amp).connect(pn).connect(master); send(pn,.12);
+      });
+      return inp;
+    }
+    function organ(f,t){
+      const b=bus('hammond',hammondBus), out=ctx.createGain(), oscs=[];
+      RATIO.forEach((r,i)=>{ if(!DRAW[i]) return; const o=osc('sine',f*r*cent(rnd(-1.2,1.2))), g=gain(DRAW[i]); o.connect(g).connect(out); oscs.push(o) });
+      const pr=osc('sine',f*4), pg=gain(0); pg.gain.setValueAtTime(.3,t); pg.gain.exponentialRampToValueAtTime(.002,t+.32); pr.connect(pg).connect(out); oscs.push(pr);   // percussion
+      out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(.2,t+.007); out.connect(b);
+      burst(t,{type:'highpass',f:2800,dur:.012,gain:.12,to:b});
+      oscs.forEach(o=>o.start(t));
+      return ()=>{const r=ctx.currentTime; out.gain.cancelScheduledValues(r); out.gain.setValueAtTime(out.gain.value,r); out.gain.linearRampToValueAtTime(0,r+.07); oscs.forEach(o=>o.stop(r+.1)); burst(r,{type:'highpass',f:2500,dur:.01,gain:.04,to:b})};
+    }
+
+    // ---- flute pipe organ ----
+    function pipe(f,t){
+      const out=ctx.createGain(), form=ctx.createBiquadFilter(), body=ctx.createBiquadFilter(), trem=ctx.createGain(), oscs=[];
+      body.type='peaking'; body.frequency.value=1100; body.gain.value=3; body.Q.value=.8; form.type='lowpass'; form.frequency.value=3000; form.Q.value=.5;
+      [[1,.6,0],[2,.2,0],[3,.05,0],[4,.06,0],[1,.32,5],[2,.08,5],[2,.14,-4]].forEach(([r,a,c])=>{       // 8' flute, a slightly sharp second rank, a soft 4'
+        const o=osc('sine',f*r*cent(c+rnd(-.8,.8))), g=gain(a); o.connect(g).connect(out); oscs.push(o) });
+      out.connect(body).connect(form).connect(trem); trem.gain.value=.95;
+      const tl=osc('sine',4.1), tg=gain(.04); tl.connect(tg).connect(trem.gain); oscs.push(tl);            // tremulant
+      const wind=ctx.createBufferSource(), wf=ctx.createBiquadFilter(), wg=gain(0); wind.buffer=nbuf; wind.loop=true; wf.type='bandpass'; wf.frequency.value=Math.min(f*2.5,4000); wf.Q.value=.7;
+      wg.gain.setValueAtTime(0,t); wg.gain.linearRampToValueAtTime(.014,t+.15); wind.connect(wf).connect(wg).connect(trem);
+      out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(.3,t+.09);
+      const dry=gain(.7); trem.connect(dry).connect(master); send(trem,.55,hall);
+      burst(t,{type:'bandpass',f:Math.min(f*4,6000),q:1.2,dur:.1,gain:.15,to:trem});              // chiff
+      oscs.forEach(o=>o.start(t)); wind.start(t);
+      return ()=>{const r=ctx.currentTime; out.gain.cancelScheduledValues(r); out.gain.setValueAtTime(out.gain.value,r); out.gain.linearRampToValueAtTime(0,r+.4); wg.gain.setTargetAtTime(0,r,.08); oscs.forEach(o=>o.stop(r+.45)); wind.stop(r+.45)};
+    }
+
+    const VOICES={piano,rhodes,wurli,organ,pipe};
+    return {note(voice,freq){ if(ctx.state==='suspended') ctx.resume(); return VOICES[voice](freq,ctx.currentTime+.005) }, VOICES};
+  }
+  let ctx, voice='rhodes', synth;
+  window.makeSynth=makeSynth;
   function note(freq){
     ctx = ctx || new (window.AudioContext||window.webkitAudioContext)();
-    const t=ctx.currentTime, out=ctx.createGain();
-    if(voice==='piano'){
-      // acoustic-ish: a few decaying partials (higher ones die faster), soft hammer thump, long ring
-      const hp=[1,2,3,4,5,6], hg=[1,.55,.3,.18,.1,.06];
-      hp.forEach((n,i)=>{const o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=freq*n*(1+.0004*n*n);
-        g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.3*hg[i],t+.004);
-        g.gain.exponentialRampToValueAtTime(.0005,t+2.8/(1+i*.5)); o.connect(g).connect(out); o.start(t); o.stop(t+3)});
-      out.gain.value=.5; out.connect(ctx.destination); return;
-    }
-    if(voice==='pipe'){
-      // flute pipes in a church: soft sine stack, slow breathy attack with a little chiff, long room reverb, slow release
-      if(!ctx.rev){ const n=Math.floor(ctx.sampleRate*2.6), ib=ctx.createBuffer(2,n,ctx.sampleRate);
-        for(let c=0;c<2;c++){const d=ib.getChannelData(c); for(let i=0;i<n;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2.6)}
-        ctx.rev=ctx.createConvolver(); ctx.rev.buffer=ib; const rg=ctx.createGain(); rg.gain.value=.55; ctx.rev.connect(rg).connect(ctx.destination) }
-      const dry=ctx.createGain(); dry.gain.value=.7; const oscs=[];
-      [[1,.6],[2,.28],[3,.07],[4,.1]].forEach(([r,a])=>{const o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=freq*r*(1+(Math.random()-.5)*.001); g.gain.value=a; o.connect(g).connect(out); oscs.push(o)});
-      const vib=ctx.createOscillator(), vg=ctx.createGain(); vib.frequency.value=4.6; vg.gain.value=freq*.0018; oscs.push(vib); oscs.slice(0,-1).forEach(o=>vg.connect(o.frequency)); vib.connect(vg);
-      const nb=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.12),ctx.sampleRate), nd=nb.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=(Math.random()*2-1)*Math.pow(1-i/nd.length,2);
-      const chiff=ctx.createBufferSource(), bp=ctx.createBiquadFilter(), cg=ctx.createGain(); chiff.buffer=nb; bp.type='bandpass'; bp.frequency.value=Math.min(freq*4,6000); bp.Q.value=1.2; cg.gain.value=.16;
-      chiff.connect(bp).connect(cg); cg.connect(out); chiff.start(t);
-      out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(.3,t+.07);
-      out.connect(dry).connect(ctx.destination); out.connect(ctx.rev);
-      oscs.forEach(o=>o.start(t));
-      let done=false;
-      return ()=>{ if(done) return; done=true; const r=ctx.currentTime; out.gain.cancelScheduledValues(r); out.gain.setValueAtTime(out.gain.value,r); out.gain.linearRampToValueAtTime(0,r+.3); oscs.forEach(o=>o.stop(r+.35)) };
-    }
-    if(voice==='organ'){
-      // drawbar organ: sine partials at 16', 8', 5 1/3', 4', 2' (the classic loud 888 setting), shifted up an octave so the 16' sounds at the played pitch like the other voices, a touch of key click and a leslie-ish tremolo
-      const dr=[[1,.55],[2,.6],[3,.5],[4,.3],[8,.18]], trem=ctx.createGain(), lfo=ctx.createOscillator(), lg=ctx.createGain(), oscs=[];
-      trem.gain.value=.9; lfo.frequency.value=6.2; lg.gain.value=.1; lfo.connect(lg).connect(trem.gain); oscs.push(lfo);
-      dr.forEach(([r,a])=>{const o=ctx.createOscillator(), g=ctx.createGain(); o.type='sine'; o.frequency.value=freq*r*(1+(Math.random()-.5)*.0008); g.gain.value=a; o.connect(g).connect(trem); oscs.push(o)});
-      const nb=ctx.createBuffer(1,Math.floor(ctx.sampleRate*.02),ctx.sampleRate), nd=nb.getChannelData(0); for(let i=0;i<nd.length;i++) nd[i]=(Math.random()*2-1)*(1-i/nd.length);
-      const click=ctx.createBufferSource(), hp=ctx.createBiquadFilter(), cg=ctx.createGain(); click.buffer=nb; hp.type='highpass'; hp.frequency.value=2500; cg.gain.value=.25; click.connect(hp).connect(cg).connect(ctx.destination); click.start(t);
-      trem.connect(out); out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(.22,t+.012); out.connect(ctx.destination);
-      oscs.forEach(o=>o.start(t));
-      let done=false;
-      return ()=>{ if(done) return; done=true; const r=ctx.currentTime; out.gain.cancelScheduledValues(r); out.gain.setValueAtTime(out.gain.value,r); out.gain.linearRampToValueAtTime(0,r+.09); oscs.forEach(o=>o.stop(r+.1)) };
-    }
-    if(voice==='wurli'){
-      // reeds: triangle + a little square for bite, low-passed, quick bark then a short sustain, 5.5Hz tremolo
-      const tri=ctx.createOscillator(), sq=ctx.createOscillator(), sqg=ctx.createGain(), lp=ctx.createBiquadFilter(), trem=ctx.createGain(), lfo=ctx.createOscillator(), lfog=ctx.createGain();
-      tri.type='triangle'; sq.type='square'; tri.frequency.value=freq; sq.frequency.value=freq*2.003;
-      sqg.gain.value=.22;
-      lp.type='lowpass'; lp.frequency.setValueAtTime(freq*9,t); lp.frequency.exponentialRampToValueAtTime(freq*3,t+.5); lp.Q.value=2.5;
-      trem.gain.value=.8; lfo.frequency.value=5.5; lfog.gain.value=.2; lfo.connect(lfog).connect(trem.gain);
-      tri.connect(lp); sq.connect(sqg).connect(lp); lp.connect(trem).connect(out);
-      out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(.4,t+.006);
-      out.gain.exponentialRampToValueAtTime(.12,t+.25); out.gain.exponentialRampToValueAtTime(.001,t+1.6);
-      out.connect(ctx.destination);
-      [tri,sq,lfo].forEach(o=>{o.start(t);o.stop(t+1.7)});
-      return;
-    }
-    const car=ctx.createOscillator(), mod=ctx.createOscillator(), idx=ctx.createGain();
-    car.frequency.value=freq; mod.frequency.value=freq*14;           // tine "bell"
-    idx.gain.setValueAtTime(freq*3,t); idx.gain.exponentialRampToValueAtTime(freq*.02,t+.35);
-    mod.connect(idx).connect(car.frequency);
-    const body=ctx.createOscillator(), bg=ctx.createGain();           // warm body
-    body.frequency.value=freq; bg.gain.value=.5; body.connect(bg).connect(out);
-    car.connect(out);
-    out.gain.setValueAtTime(0,t); out.gain.linearRampToValueAtTime(.35,t+.008);
-    out.gain.exponentialRampToValueAtTime(.001,t+2.2);
-    out.connect(ctx.destination);
-    [car,mod,body].forEach(o=>{o.start(t);o.stop(t+2.3)});
+    synth = synth || makeSynth(ctx);
+    return synth.note(voice,freq);
   }
   document.querySelectorAll('.voice').forEach(b=>b.addEventListener('click',()=>{
     voice=b.dataset.voice; document.querySelectorAll('.voice').forEach(x=>x.classList.toggle('on',x===b));
