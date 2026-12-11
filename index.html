@@ -23,6 +23,12 @@ const SETTINGS = {
   splitBlur:    {          value:1.3  },   // how soft the red/cyan ghosts are in px, 0 to 4
   splitHeight:  {          value:1.5  },   // vertical drift of the ghosts in px, 0 to 4
 };
+
+/* Firefox draws SVG filters and big blurs on the CPU, which makes the wobble and the softness blur very slow there.
+   So on Firefox these effects start switched OFF (the checkboxes still let you turn them on). Add names here to
+   change which effects Firefox skips, or make the list empty ([]) to treat Firefox like any other browser. */
+const FIREFOX_STARTS_OFF = ['wobble','softness'];
+if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTINGS[k].on = false);
 </script>
 <style>
   :root{
