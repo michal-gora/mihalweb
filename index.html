@@ -205,14 +205,14 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
 
   /* ---------- PLAY ---------- */
   .play{text-align:center}
-  .keys{display:inline-flex;position:relative;padding:16px 16px 22px;background:var(--tire);
+  .keys{--kw:54px;--bw:34px;--kh:190px;--bh:115px;display:inline-flex;position:relative;padding:16px 16px 22px;background:var(--tire);
         border-radius:10px;box-shadow:8px 8px 0 var(--ink);user-select:none;max-width:100%;overflow-x:auto}
-  .key{width:54px;height:190px;background:#f6ecd4;border:2px solid var(--ink);border-radius:0 0 8px 8px;
+  .key{width:var(--kw);height:var(--kh);background:#f6ecd4;border:2px solid var(--ink);border-radius:0 0 8px 8px;
        display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;
        font-weight:800;font-size:.8rem;cursor:pointer;position:relative;flex:0 0 auto}
   .key.on{background:var(--sky);transform:translateY(3px)}
-  .key.black{position:absolute;width:34px;height:115px;background:var(--ink);color:var(--paper);
-       z-index:2;margin-left:-17px;top:16px}
+  .key.black{position:absolute;width:var(--bw);height:var(--bh);background:var(--ink);color:var(--paper);
+       z-index:2;margin-left:calc(var(--bw)/-2);top:16px}
   .key.black.on{background:var(--blue)}
   .voices{margin:0 auto 22px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
   .voice{font-family:inherit;font-weight:800;font-size:.8rem;line-height:1;text-transform:uppercase;letter-spacing:.07em;padding:10px 15px;white-space:nowrap;
@@ -267,6 +267,23 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
     .listen,.about{grid-template-columns:1fr}
     nav .links a{margin-left:10px}
   }
+  html,body{overflow-x:clip}   /* tilted banners and cards must never make the page scroll sideways */
+  @media(max-width:560px){
+    nav{padding:12px 14px;font-size:.68rem;letter-spacing:.05em;gap:8px}
+    nav .brand span{display:none}                                      /* logo only; the name is in the hero and the footer */
+    nav .links{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+    nav .links a{margin-left:0}
+    .hero{padding:24px 14px 54px}
+    .hero .tag{font-size:.62rem;letter-spacing:.12em;max-width:92%}
+    .wrap{padding:0 16px}
+    .keys{--kw:38px;--bw:25px;--kh:150px;--bh:92px;padding:12px 12px 16px}
+    .key{font-size:.7rem}
+    .key.black{top:12px}
+    .voice{padding:9px 12px;font-size:.72rem}
+    .learn a{display:block;margin:12px auto 0;max-width:340px}
+    footer a{display:inline-block;margin:6px 8px}
+  }
+  @media(max-width:360px){.keys{--kw:33px;--bw:21px}}
   @media(prefers-reduced-motion:reduce){
     .noise::before,.marquee span{animation:none}
   }
@@ -596,7 +613,7 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
     const el=document.createElement('div');
     el.className='key'+(black?' black':'');
     el.textContent=kb.toUpperCase();
-    if(black) el.style.left=(16+whiteIdx*54-0)+'px'; else whiteIdx++;
+    if(black) el.style.left='calc(16px + var(--kw) * '+whiteIdx+')'; else whiteIdx++;
     const f=261.63*Math.pow(2,semi/12);
     let rel=null;
     const press=()=>{ if(rel) return; const r=note(f); el.classList.add('on');
