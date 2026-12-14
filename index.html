@@ -98,15 +98,6 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   a{color:inherit}
   .wrap{max-width:1100px;margin:0 auto;padding:0 24px}
 
-  /* ---------- NAV ---------- */
-  nav{display:flex;justify-content:space-between;align-items:center;padding:18px 24px;
-      font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;
-      max-width:1100px;margin:0 auto}
-  nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
-  nav .brand img{width:42px;height:42px;border-radius:50%;border:3px solid var(--ink)}
-  nav .links a{margin-left:20px;text-decoration:none}
-  nav .links a:hover{background:var(--ink);color:var(--paper);padding:2px 6px}
-
   /* ---------- HERO ---------- */
   .hero{text-align:center;padding:40px 24px 70px;position:relative}
   .hero .tag{display:inline-block;background:var(--ink);color:var(--paper);
@@ -265,14 +256,9 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
 
   @media(max-width:760px){
     .listen,.about{grid-template-columns:1fr}
-    nav .links a{margin-left:10px}
   }
   html,body{overflow-x:clip}   /* tilted banners and cards must never make the page scroll sideways */
   @media(max-width:560px){
-    nav{padding:12px 14px;font-size:.68rem;letter-spacing:.05em;gap:8px}
-    nav .brand span{display:none}                                      /* logo only; the name is in the hero and the footer */
-    nav .links{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
-    nav .links a{margin-left:0}
     .hero{padding:24px 14px 54px}
     .hero .tag{font-size:.62rem;letter-spacing:.12em;max-width:92%}
     .wrap{padding:0 16px}
@@ -303,11 +289,6 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
 </svg>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wm" viewBox="0 0 211.66667 82.226414"><g style="display:inline" transform="matrix(1.1848817,0,0,1.1848817,-19.566651,-84.286767)"> <g style="font-size:192px;letter-spacing:0px;white-space:pre;fill:currentColor;fill-opacity:1" transform="matrix(0.57462497,0,0,0.57462497,-37.970587,-116.26213)" aria-label="mhl"> <path style="font-style:italic;font-family:Gourier;-inkscape-font-specification:'Gourier Italic';text-align:center;text-anchor:middle;fill:currentColor;fill-opacity:1" d="m 112.28883,364.32906 h 22.848 l -1.344,6.528 c 7.552,-5.76 14.4,-8.64 20.544,-8.64 3.456,0 6.4,0.768 8.832,2.304 2.56,1.536 4.224,2.944 4.992,4.224 0.768,1.28 1.664,3.072 2.688,5.376 2.816,-2.432 5.056,-4.288 6.72,-5.568 1.792,-1.408 4.352,-2.816 7.68,-4.224 3.456,-1.408 6.848,-2.112 10.176,-2.112 4.864,0 8.96,1.536 12.288,4.608 3.328,3.072 4.992,7.04 4.992,11.904 0,2.944 -0.704,8.256 -2.112,15.936 l -9.408,43.2 h 12.096 l -1.92,9.024 h -21.504 l 11.328,-52.224 c 1.408,-6.4 2.112,-11.136 2.112,-14.208 0,-0.896 -0.192,-1.856 -0.576,-2.88 -0.256,-1.152 -1.152,-2.368 -2.688,-3.648 -1.536,-1.28 -3.456,-1.92 -5.76,-1.92 -6.912,0 -14.336,4.224 -22.272,12.672 l -11.136,53.184 h 11.904 l -1.92,9.024 h -21.312 l 11.328,-53.376 c 1.152,-4.608 1.728,-8.64 1.728,-12.096 0,-0.768 -0.128,-1.664 -0.384,-2.688 -0.256,-1.152 -1.216,-2.56 -2.88,-4.224 -1.536,-1.664 -3.712,-2.496 -6.528,-2.496 -6.4,0 -13.376,3.584 -20.928,10.752 l -11.712,55.104 h 13.632 l -1.92,9.024 H 94.816829 l 1.920359,-9.02409 h 13.823482 l 13.82416,-64.51191 -13.824,3.1e-4 z" /> <path style="font-style:italic;font-family:Gourier;-inkscape-font-specification:'Gourier Italic';text-align:center;letter-spacing:-17.8238px;text-anchor:middle;fill:currentColor;fill-opacity:1" d="m 240.5449,328.42506 28.8,-2.304 -10.176,49.344 q 20.736,-13.824 34.56,-13.824 9.024,0 16.32,6.144 7.296,5.952 7.296,16.512 0,3.264 -1.152,10.176 l -9.408,43.392 h 16.32 l -2.112,9.024 h -42.048 l 1.728,-9.024 h 16.704 l 9.408,-43.392 q 1.152,-4.608 1.152,-10.56 0,-5.376 -4.416,-8.832 -4.416,-3.648 -10.368,-3.648 -14.4,0 -36.864,15.936 l -10.752,50.496 h 15.744 l -2.112,9.024 h -41.28 l 1.728,-9.024 h 16.32 l 21.696,-101.76 -18.24,1.344 z" /> <path style="font-style:italic;font-family:Gourier;-inkscape-font-specification:'Gourier Italic';text-align:center;text-anchor:middle;fill:currentColor;fill-opacity:1" d="m 353.08918,332.26506 42.048,-2.688 -23.04,108.288 h 33.6 l -1.92,9.024 h -76.224 l 1.92,-9.024 h 33.6 l 20.928,-99.072 -31.872,2.304 z" /> </g> <path style="font-style:italic;font-weight:bold;font-size:32.4204px;font-family:Gourier;-inkscape-font-specification:'Gourier Bold Italic';text-align:center;letter-spacing:-4.32569px;word-spacing:0px;text-anchor:middle;fill:currentColor;fill-opacity:1;stroke-width:0.243152" d="m 85.367937,117.76919 h 7.489112 l -2.561212,12.02796 h 5.414207 l -0.583567,2.65848 h -13.77867 l 0.583567,-2.65848 h 5.511468 l 1.977645,-9.36949 H 84.78437 Z m 4.636117,-2.82058 0.907771,-4.27949 h 3.436562 l -0.875351,4.27949 z" aria-label="i" /> <path style="font-style:italic;font-size:53.2739px;font-family:Gourier;-inkscape-font-specification:'Gourier Italic';text-align:center;letter-spacing:0px;word-spacing:0px;text-anchor:middle;fill:currentColor;fill-opacity:1;stroke-width:0.399555" d="m 166.79728,116.74292 -2.71697,13.2652 h 4.63483 l -0.53274,2.50387 h -7.40508 l 0.63929,-3.03661 q -2.13095,1.17203 -3.40953,1.81131 -1.2253,0.63929 -3.40953,1.27858 -2.18423,0.69256 -4.26191,0.69256 -3.08989,0 -5.06102,-1.75804 -1.97113,-1.81131 -1.97113,-4.47501 0,-3.40953 3.4628,-6.33959 3.4628,-2.98334 9.8024,-2.98334 3.40953,0 7.24525,0.69256 l 0.26637,-1.65149 q 0.26637,-1.33185 0.26637,-2.29078 0,-1.27857 -1.27858,-2.29078 -1.27857,-1.06547 -4.15536,-1.06547 -3.62263,0 -9.5893,2.2375 l -0.53274,-2.4506 q 6.33959,-2.34405 10.76132,-2.34405 3.24971,0 5.43394,1.43839 2.18423,1.38513 2.18423,4.04882 0,0.47947 -0.37291,2.71697 z m -4.68811,9.42948 1.17203,-5.32739 q -3.51608,-0.58601 -6.65924,-0.58601 -2.98334,0 -5.16757,0.69256 -2.18423,0.69256 -3.24971,1.81131 -1.06547,1.06548 -1.54494,2.07768 -0.47946,1.01221 -0.47946,1.91786 0,1.81131 1.38512,2.87679 1.43839,1.06548 3.14316,1.06548 2.50387,0 5.80685,-1.38512 3.35626,-1.4384 5.59376,-3.14316 z" aria-label="a" /> </g></symbol></svg>
 <div id="page">
-<nav>
-  <a class="brand" href="#"><img src="logo.jpg" alt="mihal"><span>Mihal Records</span></a>
-  <div class="links"><a href="#listen">Listen</a><a href="#showroom">Furniture</a><a href="#play">Play</a><a href="https://learn.mihalrecords.com" target="_blank" rel="noopener">Learn</a><a href="#about">About</a></div>
-</nav>
-
 <header class="hero">
   <div class="sun"></div>
   <div class="tag">Piano · Rhodes · Wurlitzer · Low-volume funk</div>
