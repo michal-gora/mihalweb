@@ -57,6 +57,7 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   /* 1. film grain. Same idea as the Nifty portal (a noise tile jumping around on a 90ms loop) but
         cheaper: the tile is painted ONCE on an oversized layer and the browser's compositor just moves
         that finished layer (transform), instead of repainting a background-position every frame. */
+  /* NOTE: fixed overlays must overshoot the viewport (see docs/decisions/0001-*.md) or phones show an edge */
   .noise{
     position:fixed;left:0;right:0;top:-15vh;bottom:-15vh;z-index:100;display:block;   /* taller than the screen: phone address bars resize the viewport while scrolling */
     opacity:var(--grain);pointer-events:none;overflow:hidden;
@@ -217,15 +218,15 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
 
   /* ---------- ABOUT ---------- */
   .about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-  /* same idea: paper and photo tilt, lettering stays straight */
+  /* the whole card tilts as one piece: paper, photo and caption */
   .polaroid{position:relative;isolation:isolate;opacity:.999;padding:14px 14px 50px;
-    max-width:340px;justify-self:center}
+    max-width:340px;justify-self:center;transform:rotate(3deg)}
   .polaroid::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff8e6;
-    box-shadow:6px 6px 0 rgba(0,0,0,.35);transform:rotate(3deg)}
+    box-shadow:6px 6px 0 rgba(0,0,0,.35)}
   .polaroid .img{position:relative;isolation:isolate;aspect-ratio:1;
       display:grid;place-items:center;font-weight:900;color:var(--ink);text-align:center;padding:10px}
   .polaroid .img{padding:0}
-  .polaroid .img img{display:block;width:100%;height:100%;object-fit:cover;transform:rotate(3deg) scale(.96);box-shadow:0 0 0 4px #fff}
+  .polaroid .img img{display:block;width:100%;height:100%;object-fit:cover;transform:scale(.96);box-shadow:0 0 0 4px #fff}
   .polaroid p{font-family:"Brush Script MT",cursive;font-size:1.5rem;text-align:center;margin-top:10px}
   .about p{font-size:1.15rem;margin-bottom:16px}
   .chips span{display:inline-block;border:3px solid var(--ink);padding:3px 12px;margin:0 6px 8px 0;
