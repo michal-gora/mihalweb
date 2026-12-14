@@ -58,8 +58,8 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
         cheaper: the tile is painted ONCE on an oversized layer and the browser's compositor just moves
         that finished layer (transform), instead of repainting a background-position every frame. */
   .noise{
-    position:fixed;left:0;top:0;right:0;bottom:0;z-index:100;display:block;
-    height:100vh;opacity:var(--grain);pointer-events:none;overflow:hidden;
+    position:fixed;left:0;right:0;top:-15vh;bottom:-15vh;z-index:100;display:block;   /* taller than the screen: phone address bars resize the viewport while scrolling */
+    opacity:var(--grain);pointer-events:none;overflow:hidden;
   }
   .noise::before{
     content:"";position:absolute;top:-300px;left:-300px;width:calc(100% + 600px);height:calc(100% + 600px);
@@ -78,7 +78,7 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   /* 2. vignette + warm cast, like an old print/lens. One static fixed gradient: painted once, never
         repainted, no blend mode, so it costs next to nothing. The slider only changes its opacity. */
   body::after{
-    content:"";position:fixed;inset:0;z-index:101;pointer-events:none;
+    content:"";position:fixed;left:0;right:0;top:-15vh;bottom:-15vh;z-index:101;pointer-events:none;
     background:
       radial-gradient(ellipse at center,transparent 42%,rgba(6,12,16,var(--vig)) 130%),
       linear-gradient(rgba(99,185,212,.07),rgba(120,110,90,.07));
