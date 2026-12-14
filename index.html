@@ -59,7 +59,7 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
         that finished layer (transform), instead of repainting a background-position every frame. */
   /* NOTE: fixed overlays must overshoot the viewport (see docs/decisions/0001-*.md) or phones show an edge */
   .noise{
-    position:fixed;left:0;right:0;top:-15vh;bottom:-15vh;z-index:100;display:block;   /* taller than the screen: phone address bars resize the viewport while scrolling */
+    position:fixed;left:0;right:0;top:-50vh;bottom:-50vh;z-index:100;display:block;   /* taller than the screen: phone address bars resize the viewport while scrolling */
     opacity:var(--grain);pointer-events:none;overflow:hidden;
   }
   .noise::before{
@@ -79,9 +79,9 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
   /* 2. vignette + warm cast, like an old print/lens. One static fixed gradient: painted once, never
         repainted, no blend mode, so it costs next to nothing. The slider only changes its opacity. */
   body::after{
-    content:"";position:fixed;left:0;right:0;top:-15vh;bottom:-15vh;z-index:101;pointer-events:none;
+    content:"";position:fixed;left:0;right:0;top:-50vh;bottom:-50vh;z-index:101;pointer-events:none;
     background:
-      radial-gradient(ellipse at center,transparent 42%,rgba(6,12,16,var(--vig)) 130%),
+      radial-gradient(ellipse 70.7vw 70.7vh at center,transparent 42%,rgba(6,12,16,var(--vig)) 130%),
       linear-gradient(rgba(99,185,212,.07),rgba(120,110,90,.07));
     opacity:1;
   }
@@ -351,9 +351,9 @@ if (/firefox/i.test(navigator.userAgent)) FIREFOX_STARTS_OFF.forEach(k => SETTIN
     <div>
       <h2>Hi, I'm Mihal.</h2>
       <p class="kicker">Keyboard first, everything else second.</p>
-      <p>Piano first, upright or not, and then way too many electric pianos. The Rhodes and the Wurlitzer are the two great loves, with a soft spot for organs, both the pipe kind and the Hammond kind. I play drums a bit too.</p>
+      <p>Piano first, upright or not, and then way too many electric pianos. The Rhodes and the Wurlitzer are the two great loves, with a soft spot for organs, both the pipe kind and the Hammond kind. I play drums too.</p>
       <p>Based in Germany, recording low volume funk, short and tight, and covering the band you can probably guess (<em>Vulfpeck, yes</em>). Nothing can stop the Groof.</p>
-      <div class="chips"><span>Piano</span><span>Rhodes</span><span>Wurlitzer</span><span>Organ</span><span>Drums-ish</span></div>
+      <div class="chips"><span>Piano</span><span>Rhodes</span><span>Wurlitzer</span><span>Organ</span><span>Drums</span></div>
     </div>
     <div class="polaroid">
       <div class="img"><img src="me.jpg" alt="Mihal playing a keyboard"></div>
